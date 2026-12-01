@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPostUrl, getPublishedPosts } from '../lib/posts';
+
+const posts = await getPublishedPosts();
+
+const byYear = new Map<number, typeof posts>();
+for (const post of posts) {
+  const year = post.data.pubDate.getUTCFullYear();
+  const list = byYear.get(year) || [];
+  list.push(post);
+  byYear.set(year, list);
+}
+
+const years = Array.from(byYear.entries()).sort((a, b) => b[0] - a[0]);
+---
+
+<BaseLayout title="Arquivo — Faça Pensar" activeNav="arquivo">
+  <header style="margin-bottom: 2rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border);">
+    <h1 style="font-size: 2.1rem; font-weight: 800; margin: 0 0 0.4rem;">Arquivo do Acervo</h1>
+    <p style="color: var(--text-muted); margin: 0 0 1rem;">
+      Todas as {posts.length} publicações organizadas por período.
+    </p>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+      {years.map(([year, list]) => (
+        <a href={`#ano-${year}`} class="tag-pill">{year} ({list.length})</a>
+      ))}
+    </div>
+  </header>
+
+  <div style="display: grid; gap: 2.5rem;">
+    {years.map(([year, list]) => (
+      <section id={`ano-${year}`}>
+        <h2 style="font-size: 1.65rem; font-weight: 800; margin: 0 0 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border);">
+          {year} <span style="font-size: 0.95rem; font-weight: 400; color: var(--text-muted);">({list.length} posts)</span>
+        </h2>
+        <div style="display: grid; gap: 0.45rem;">
+          {list.map((post) => (
+            <a
+              href={getPostUrl(post)}
+              style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.6rem 0.8rem; border-radius: 10px; color: inherit; text-decoration: none;"
+              class="archive-row"
+            >
+              <span style="font-size: 1rem; font-weight: 500;">{post.data.title}</span>
+              <span style="display: inline-flex; align-items: center; gap: 0.4rem; flex-shrink: 0;">
+                {post.data.isAuthor && <span class="badge badge-ensaio">Claudinei Lima</span>}
+                <span class:list={['badge', post.data.kind === 'ensaio' ? 'badge-ensaio' : 'badge-pensamento']}>
+                  {post.data.kind === 'ensaio' ? 'Texto' : 'Pensamento'}
+                </span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <style>
+    .archive-row:hover {
+      background: var(--glass-subtle);
+    }
+  </style>
+</BaseLayout>

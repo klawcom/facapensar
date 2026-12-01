@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPublishedPosts, getTagStats, withBase } from '../../lib/posts';
+
+const posts = await getPublishedPosts();
+const tags = getTagStats(posts);
+---
+
+<BaseLayout title="Temas — Faça Pensar" activeNav="temas">
+  <header style="margin-bottom: 1.75rem; padding-bottom: 1.15rem; border-bottom: 1px solid var(--border);">
+    <h1 style="font-size: 2rem; font-weight: 800; margin: 0 0 0.4rem; letter-spacing: -0.02em;">Temas do Acervo</h1>
+    <p style="color: var(--text-muted); margin: 0;">
+      As 152 tags antigas foram organizadas em <strong>{tags.length} temas principais</strong>, mantendo todas as datas originais.
+    </p>
+  </header>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem;">
+    {tags.map((tag) => (
+      <a
+        href={withBase(`/temas/${tag.slug}`)}
+        class="card"
+        style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem; color: var(--text); text-decoration: none;"
+      >
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <span style="font-size: 1.5rem;">{tag.icon}</span>
+          <span class="badge badge-ensaio">{tag.count} posts</span>
+        </div>
+        <div style="font-size: 1.1rem; font-weight: 700;">{tag.name}</div>
+      </a>
+    ))}
+  </div>
+</BaseLayout>

@@ -1,0 +1,41 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getPublishedPosts, withBase } from '../../lib/posts';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const posts = await getPublishedPosts();
+  return paginate(posts, { pageSize: 18 });
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+---
+
+<BaseLayout title={`Página ${page.currentPage} — Faça Pensar`} activeNav="inicio">
+  <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 0.5rem;">
+    <h1 style="font-size: 2rem; margin: 0;">Todas as publicações</h1>
+    <span style="color: var(--text-muted); font-size: 0.92rem;">
+      Página {page.currentPage} de {page.lastPage} · {page.total} posts
+    </span>
+  </div>
+
+  <div style="display: grid; gap: 1.15rem;">
+    {page.data.map((post) => <PostCard post={post} />)}
+  </div>
+
+  <nav class="pagination" aria-label="Paginação">
+    <div>
+      {page.url.prev && (
+        <a href={page.currentPage === 2 ? withBase('/') : page.url.prev} class="btn">← Página anterior</a>
+      )}
+    </div>
+    <span style="color: var(--text-muted); font-size: 0.9rem;">
+      {page.currentPage} / {page.lastPage}
+    </span>
+    <div>
+      {page.url.next && <a href={page.url.next} class="btn">Próxima página →</a>}
+    </div>
+  </nav>
+</BaseLayout>
+

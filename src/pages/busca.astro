@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { BASE_URL } from '../lib/posts';
+---
+
+<BaseLayout title="Busca — Faça Pensar" activeNav="busca">
+  <header style="margin-bottom: 1.75rem;">
+    <h1 style="font-size: 2rem; font-weight: 800; margin: 0 0 0.5rem; letter-spacing: -0.02em;">Buscar no acervo</h1>
+    <p style="color: var(--text-muted); margin: 0 0 1rem;">
+      Pesquise por título, trecho, autor citado ou tema entre as 985 publicações.
+    </p>
+    <form id="page-search-form" style="display: flex; gap: 0.5rem; max-width: 640px;">
+      <input
+        id="page-search-input"
+        type="search"
+        placeholder="Ex: sabedoria, Buda, liberdade, futuro, amor..."
+        autofocus
+        style="flex: 1; padding: 0.75rem 1.05rem; border-radius: 14px; border: 1px solid var(--border); background: var(--glass-bg-strong); color: var(--text); font-size: 1rem; font-family: inherit;"
+      />
+      <button type="submit" class="btn btn-primary">Pesquisar</button>
+    </form>
+  </header>
+
+  <div id="page-search-status" style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;"></div>
+  <div id="page-search-results" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1rem;"></div>
+
+  <script is:inline define:vars={{ BASE_URL }}>
+    (function () {
+      const form = document.getElementById('page-search-form');
+      const input = document.getElementById('page-search-input');
+      const status = document.getElementById('page-search-status');
+      const results = document.getElementById('page-search-results');
+      let cache = null;
+
+      function esc(str) {
+        return String(str).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      }
+
+      async function runSearch(q) {
+        if (!cache) {
+          const res = await fetch(`${BASE_URL}/search-index.json`);
+          cache = await res.json();
+        }
+        const term = q.trim().toLowerCase();
+        if (term.length < 2) {
+          status.textContent = 'Digite pelo menos 2 caracteres.';
+          results.innerHTML = '';
+          return;
+        }
+        const matches = cache.filter((item) =>
+          item.title.toLowerCase().includes(term) ||
+          item.excerpt.toLowerCase().includes(term) ||
+          item.tags.some((t) => t.toLowerCase().includes(term))
+        );
+        status.textContent = `${matches.length} frase(s)/texto(s) encontrado(s) para “${q.trim()}”.`;
+        results.innerHTML = matches.map((m) => {
+          const textToCopy = m.excerpt || m.title;
+          return `
+            <article class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <div class="card-meta">
+                  <span class="badge ${m.kind === 'ensaio' ? 'badge-ensaio' : 'badge-pensamento'}">${m.kind === 'ensaio' ? 'Texto' : 'Pensamento'}</span>
+                </div>
+                <p class="card-quote-body"><a href="${esc(m.url)}" style="color:inherit; text-decoration:none;">“${esc(textToCopy)}”</a></p>
+              </div>
+              <div class="card-footer">
+                <div class="tags-row">
+                  ${m.tags.slice(0, 3).map((t) => `<span class="tag-pill">${esc(t)}</span>`).join('')}
+                </div>
+                <div style="display:flex; align-items:center; gap:0.35rem;">
+                  <button type="button" class="copy-mini-btn" data-copy-quote="${esc(textToCopy)}">📋 Copiar</button>
+                  <a href="${esc(m.url)}" style="font-size:0.84rem; font-weight:700; padding:0.25rem 0.5rem;">Ler →</a>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const q = input.value.trim();
+        const url = new URL(window.location.href);
+        if (q) url.searchParams.set('q', q);
+        else url.searchParams.delete('q');
+        window.history.replaceState({}, '', url);
+        runSearch(q);
+      });
+
+      input?.addEventListener('input', () => runSearch(input.value));
+
+      // Run immediately if ?q=... is present
+      const initialQ = new URLSearchParams(window.location.search).get('q');
+      if (initialQ) {
+        input.value = initialQ;
+        runSearch(initialQ);
+      }
+    })();
+  </script>
+</BaseLayout>

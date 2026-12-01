@@ -1,0 +1,61 @@
+---
+import { getPostUrl, slugifyTag, withBase, type PostEntry } from '../lib/posts';
+
+interface Props {
+  post: PostEntry;
+}
+
+const { post } = Astro.props;
+const url = getPostUrl(post);
+const isEnsaio = post.data.kind === 'ensaio';
+const quoteText = post.data.excerpt || post.data.title;
+---
+
+<article class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+  <div>
+    <div class="card-meta">
+      <div style="display: flex; align-items: center; gap: 0.5rem;">
+        <span class:list={['badge', isEnsaio ? 'badge-ensaio' : 'badge-pensamento']}>
+          {isEnsaio ? 'Texto' : 'Pensamento'}
+        </span>
+      </div>
+      {isEnsaio && <span>{post.data.readingTime} min</span>}
+    </div>
+
+    {isEnsaio ? (
+      <>
+        <h2 class="card-title">
+          <a href={url}>{post.data.title}</a>
+        </h2>
+        {post.data.excerpt && <p class="card-excerpt">{post.data.excerpt}</p>}
+      </>
+    ) : (
+      <>
+        <p class="card-quote-body">
+          <a href={url} style="color: inherit; text-decoration: none;">
+            “{quoteText}”
+          </a>
+        </p>
+        {!post.data.generatedTitle && (
+          <div style="font-size: 0.84rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.85rem;">
+            — {post.data.title}
+          </div>
+        )}
+      </>
+    )}
+  </div>
+
+  <div class="card-footer">
+    <div class="tags-row">
+      {post.data.tags.slice(0, 3).map((tag) => (
+        <a href={withBase(`/temas/${slugifyTag(tag)}`)} class="tag-pill">{tag}</a>
+      ))}
+    </div>
+    <div style="display: flex; align-items: center; gap: 0.35rem;">
+      <button type="button" class="copy-mini-btn" data-copy-quote={quoteText} title="Copiar texto">
+        📋 Copiar
+      </button>
+      <a href={url} style="font-size: 0.84rem; font-weight: 700; padding: 0.25rem 0.5rem;">Ler →</a>
+    </div>
+  </div>
+</article>

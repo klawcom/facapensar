@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPublishedPosts, getTagStats } from '../lib/posts';
+
+const posts = await getPublishedPosts();
+const tags = getTagStats(posts);
+const ensaiosCount = posts.filter((p) => p.data.kind === 'ensaio').length;
+const pensamentosCount = posts.filter((p) => p.data.kind === 'pensamento').length;
+---
+
+<BaseLayout title="Sobre — Faça Pensar" activeNav="sobre" showSidebar={false}>
+  <article style="max-width: 740px; margin: 0 auto;">
+    <h1 style="font-size: 2.35rem; margin: 0 0 1rem;">Sobre o Faça Pensar</h1>
+
+    <div class="card" style="padding: 2rem; margin-bottom: 1.5rem;">
+      <div class="prose">
+        <p>
+          <strong>Faça Pensar</strong> nasceu em abril de 2011 com uma proposta simples e necessária: reunir ideias, pensamentos, citações, conhecimentos e sonhos que ajudem a formar pessoas mais críticas, ativas, prudentes, confiantes e responsáveis com a sociedade, o meio ambiente e a vida.
+        </p>
+
+        <blockquote>
+          “Ninguém está livre das suas escolhas. A democracia nos dá a sensação de liberdade, possibilidades, oportunidades. Cruel democracia. Fantasia a realidade e acorrenta os rebeldes. Os mesmos que lutaram por um espaço debaixo do sol. Viva pela democracia e morra pela liberdade e encontrará a paz.”
+          <br />— <strong>Claudinei Lima</strong>
+        </blockquote>
+
+        <h2>Compartilhe Conhecimento</h2>
+        <p>
+          Conhecimento livre é o conhecimento que pode ser adquirido, interpretado e aplicado livremente; ele pode ser reformulado de acordo com nossas necessidades e compartilhado com os outros em benefício da comunidade.
+        </p>
+
+        <h2>Sobre esta edição modernizada</h2>
+        <p>
+          Este protótipo local foi convertido diretamente do backup original do Blogger (2011–2018), limpando formatações HTML antigas, preservando os endereços originais das postagens e organizando o acervo em:
+        </p>
+        <ul>
+          <li><strong>{posts.length}</strong> publicações no total</li>
+          <li><strong>{ensaiosCount}</strong> ensaios, crônicas e mídias</li>
+          <li><strong>{pensamentosCount}</strong> pensamentos e citações</li>
+          <li><strong>{tags.length}</strong> temas indexados</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+

@@ -1,0 +1,45 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getPublishedPosts, getTagStats, slugifyTag, withBase } from '../../lib/posts';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPublishedPosts();
+  const tags = getTagStats(posts);
+
+  return tags.map((tag) => {
+    const filtered = posts.filter((p) => p.data.tags.some((t) => slugifyTag(t) === tag.slug));
+    return {
+      params: { tag: tag.slug },
+      props: { tag, posts: filtered, allTags: tags },
+    };
+  });
+}) satisfies GetStaticPaths;
+
+const { tag, posts, allTags } = Astro.props;
+---
+
+<BaseLayout title={`${tag.name} — Temas — Faça Pensar`} activeNav="temas" activeTheme={tag.slug}>
+  <div class="filter-dock" style="margin-bottom: 1.25rem;">
+    <div class="dock-pills">
+      <a href={withBase('/')} class="dock-pill">Todos</a>
+      {allTags.map((t) => (
+        <a href={withBase(`/temas/${t.slug}`)} class:list={['dock-pill', { active: t.slug === tag.slug }]}>
+          <span>{t.icon}</span>
+          <span>{t.name}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+
+  <header class="card" style="margin-bottom: 1.5rem;">
+    <span class="badge badge-ensaio" style="margin-bottom: 0.55rem;">{tag.icon} Tema</span>
+    <h1 style="font-size: 1.85rem; font-weight: 800; margin: 0 0 0.25rem; letter-spacing: -0.02em;">{tag.name}</h1>
+    <p style="color: var(--text-muted); margin: 0;">{posts.length} publicações encontradas.</p>
+  </header>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1rem;">
+    {posts.map((post) => <PostCard post={post} />)}
+  </div>
+</BaseLayout>

@@ -1,0 +1,22 @@
+{
+  "name": "faca-pensar",
+  "version": "1.0.0",
+  "description": "Blog Faça Pensar — Ideias, pensamentos, citações, conhecimentos e sonhos.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "import-blogger": "node scripts/import-blogger.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "cheerio": "^1.2.0",
+    "fast-xml-parser": "^5.12.1",
+    "turndown": "^7.2.5"
+  }
+}

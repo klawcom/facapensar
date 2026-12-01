@@ -1,0 +1,228 @@
+---
+import '../styles/global.css';
+import { BASE_URL, withBase } from '../lib/posts';
+
+interface Props {
+  title?: string;
+  description?: string;
+  activeNav?: 'inicio' | 'ensaios' | 'pensamentos' | 'temas' | 'arquivo' | 'sobre' | 'busca';
+  activeTheme?: string;
+  showSidebar?: boolean;
+}
+
+const {
+  title = 'Faça Pensar — Frases, pensamentos e reflexões',
+  description = 'Ideias, pensamentos, citações, conhecimentos e sonhos. Tudo o que você precisa para se tornar uma pessoa crítica, ativa, prudente, confiante e mais responsável.',
+  activeNav,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/jpeg" href={withBase('/logo-fp.jpg?v=2')} />
+    <link rel="shortcut icon" href={withBase('/logo-fp.jpg?v=2')} />
+    <link rel="apple-touch-icon" href={withBase('/logo-fp.jpg?v=2')} />
+    <link rel="alternate" type="application/rss+xml" title="Faça Pensar RSS" href={withBase('/rss.xml')} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      (function () {
+        const stored = localStorage.getItem('fp-theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (stored === 'dark' || (!stored && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="top-navbar">
+      <div class="container top-navbar-inner">
+        <a href={withBase('/')} class="brand-link">
+          <img src={withBase('/logo-fp.jpg?v=2')} alt="Faça Pensar" class="brand-logo-img" />
+          <span>Faça Pensar</span>
+        </a>
+
+        <nav class="top-nav-links" aria-label="Menu principal">
+          <a href={withBase('/')} class:list={['top-nav-link', { active: activeNav === 'inicio' }]}>Início</a>
+          <a href={withBase('/pensamentos')} class:list={['top-nav-link', { active: activeNav === 'pensamentos' }]}>Pensamentos</a>
+          <a href={withBase('/ensaios')} class:list={['top-nav-link', { active: activeNav === 'ensaios' }]}>Textos</a>
+          <a href={withBase('/temas')} class:list={['top-nav-link', { active: activeNav === 'temas' }]}>Temas</a>
+          <a href={withBase('/arquivo')} class:list={['top-nav-link', { active: activeNav === 'arquivo' }]}>Arquivo</a>
+        </nav>
+
+        <div class="top-actions">
+          <button type="button" id="open-search-btn" class="icon-btn" aria-label="Buscar no blog">
+            <span>🔍 Buscar</span>
+            <span class="kbd">/</span>
+          </button>
+          <button type="button" id="theme-toggle-btn" class="icon-btn" aria-label="Alternar tema claro/escuro" title="Alternar claro/escuro">
+            <span id="theme-icon">🌙</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <slot name="hero" />
+      <slot />
+    </main>
+
+    <footer class="slim-footer">
+      <div class="container slim-footer-inner">
+        <span>
+          <strong style="color: var(--text);">Faça Pensar</strong> · Pense, e faça pensar — por Claudinei Lima · 985 publicações
+        </span>
+        <div class="slim-footer-links">
+          <a href={withBase('/sobre')}>Sobre</a>
+          <a href={withBase('/temas')}>Temas</a>
+          <a href={withBase('/arquivo')}>Arquivo</a>
+          <a href={withBase('/busca')}>Busca</a>
+          <a href={withBase('/rss.xml')}>RSS</a>
+        </div>
+      </div>
+    </footer>
+
+    <dialog id="search-dialog" class="search-dialog">
+      <form id="modal-search-form" style="padding: 0.9rem 1.15rem; border-bottom: 1px solid var(--border); display: flex; gap: 0.65rem; align-items: center;">
+        <span>🔍</span>
+        <input
+          id="modal-search-input"
+          type="search"
+          placeholder="Buscar frases, pensamentos, autores ou temas..."
+          autocomplete="off"
+          style="flex: 1; border: 0; outline: none; background: transparent; color: var(--text); font-size: 1rem; font-family: inherit;"
+        />
+        <button type="submit" class="btn btn-primary" style="padding: 0.35rem 0.85rem; font-size: 0.8rem;">Pesquisar</button>
+        <button type="button" id="close-search-btn" class="icon-btn" style="padding: 0.25rem 0.6rem;">Esc</button>
+      </form>
+      <div id="modal-search-results" style="padding: 0.75rem 1.25rem 1.25rem; max-height: 60vh; overflow-y: auto;">
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0.5rem 0;">
+          Digite para filtrar ou pressione <strong>Enter</strong> para abrir todas as frases encontradas.
+        </p>
+      </div>
+    </dialog>
+
+    <script is:inline define:vars={{ BASE_URL }}>
+      (function () {
+        const toggleBtn = document.getElementById('theme-toggle-btn');
+        const themeIcon = document.getElementById('theme-icon');
+        function syncIcon() {
+          const isDark = document.documentElement.classList.contains('dark');
+          if (themeIcon) themeIcon.textContent = isDark ? '☀️' : '🌙';
+        }
+        syncIcon();
+        toggleBtn?.addEventListener('click', function () {
+          document.documentElement.classList.toggle('dark');
+          const isDark = document.documentElement.classList.contains('dark');
+          localStorage.setItem('fp-theme', isDark ? 'dark' : 'light');
+          syncIcon();
+        });
+
+        document.addEventListener('click', async function (e) {
+          const btn = e.target.closest('[data-copy-quote]');
+          if (!btn) return;
+          const text = btn.getAttribute('data-copy-quote') || '';
+          try {
+            await navigator.clipboard.writeText(text);
+            const orig = btn.textContent;
+            btn.textContent = '✓ Copiado';
+            setTimeout(() => (btn.textContent = orig), 1500);
+          } catch (_) {}
+        });
+
+        const dialog = document.getElementById('search-dialog');
+        const form = document.getElementById('modal-search-form');
+        const openBtn = document.getElementById('open-search-btn');
+        const closeBtn = document.getElementById('close-search-btn');
+        const input = document.getElementById('modal-search-input');
+        const resultsEl = document.getElementById('modal-search-results');
+        let indexCache = null;
+
+        function esc(str) {
+          return String(str).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        async function loadIndex() {
+          if (indexCache) return indexCache;
+          const res = await fetch(`${BASE_URL}/search-index.json`);
+          indexCache = await res.json();
+          return indexCache;
+        }
+
+        function openSearch() {
+          if (!dialog) return;
+          dialog.showModal();
+          input?.focus();
+          loadIndex().catch(() => {});
+        }
+
+        openBtn?.addEventListener('click', openSearch);
+        closeBtn?.addEventListener('click', () => dialog?.close());
+        dialog?.addEventListener('click', (e) => {
+          if (e.target === dialog) dialog.close();
+        });
+
+        form?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const q = input?.value?.trim() || '';
+          if (!q) return;
+          dialog?.close();
+          window.location.href = `${BASE_URL}/busca?q=${encodeURIComponent(q)}`;
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === '/' && !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName || '')) {
+            e.preventDefault();
+            openSearch();
+          }
+        });
+
+        input?.addEventListener('input', async () => {
+          const q = input.value.trim().toLowerCase();
+          if (q.length < 2) {
+            resultsEl.innerHTML = '<p style="color: var(--text-muted); font-size: 0.9rem; margin: 0.5rem 0;">Digite para filtrar ou pressione <strong>Enter</strong> para abrir todas as frases encontradas.</p>';
+            return;
+          }
+          const data = await loadIndex();
+          const matches = data.filter((item) =>
+            item.title.toLowerCase().includes(q) ||
+            item.excerpt.toLowerCase().includes(q) ||
+            item.tags.some((t) => t.toLowerCase().includes(q))
+          );
+
+          if (!matches.length) {
+            resultsEl.innerHTML = '<p style="color: var(--text-muted); font-size: 0.9rem; margin: 0.5rem 0;">Nenhum resultado encontrado.</p>';
+            return;
+          }
+
+          const viewAllHref = `${BASE_URL}/busca?q=${encodeURIComponent(input.value.trim())}`;
+          resultsEl.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; padding: 0.25rem 0 0.65rem; border-bottom: 1px solid var(--border); font-size: 0.84rem;">
+              <span style="color: var(--text-muted);">${matches.length} resultado(s)</span>
+              <a href="${viewAllHref}" style="font-weight: 700;">Ver todos os ${matches.length} resultados (Enter) →</a>
+            </div>
+          ` + matches.slice(0, 15).map((m) => `
+            <a href="${esc(m.url)}" style="display: block; padding: 0.7rem 0.5rem; border-bottom: 1px solid var(--border); color: inherit; text-decoration: none;">
+              <div style="display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.76rem; color: var(--text-muted);">
+                <span>${m.kind === 'ensaio' ? 'Texto' : 'Pensamento'}</span>
+                <span>${esc(m.tags.slice(0, 2).join(', '))}</span>
+              </div>
+              <div style="font-size: 0.98rem; font-weight: 700; margin: 0.15rem 0;">${esc(m.title)}</div>
+              <div style="font-size: 0.84rem; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${esc(m.excerpt)}</div>
+            </a>
+          `).join('');
+        });
+      })();
+    </script>
+  </body>
+</html>
