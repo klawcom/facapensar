@@ -13,4 +13,4 @@ isAuthor: false
 ---
 
 "A inteligência é uma espécie de paladar que nos dá a capacidade de saborear idéias"
-\- Susan Sontag
+- Susan Sontag

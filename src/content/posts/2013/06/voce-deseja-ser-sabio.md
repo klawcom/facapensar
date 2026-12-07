@@ -13,9 +13,9 @@ isAuthor: false
 ---
 
 "Você deseja ser sábio?
-\-Jogue fora toda a sabedoria.
+-Jogue fora toda a sabedoria.
 Você quer conhecer o amor?
-\-Preencha seu coração com o amor dele.
+-Preencha seu coração com o amor dele.
 Até a água da vida sente ciúmes das
 lágrimas que correm dos olhos do Amado.
 Oh Amor,Quando procuro por você
@@ -36,4 +36,4 @@ E nossa união será para sempre.
 Eu sei que tudo o que dou para você volta para mim.
 Então, eu lhe dou minha vida esperando que seja
 Você a voltar para mim.
-\- Rumi"
+- Rumi"

@@ -12,6 +12,6 @@ draft: false
 isAuthor: true
 ---
 
-*Sou à favor de toda e qualquer forma de negociação ou acareação, seja ela coletiva ou individual,*
+Sou à favor de toda e qualquer forma de negociação ou acareação, seja ela coletiva ou individual,
 
-*mas nunca à favor de uma greve com qualquer tipo de manifestação ou passeata popular, mesmo que seja para reivindicar o que é meu de direito. Toda negociação traz uma solução em comum acordo, mas nem toda greve traz solução benéfica para todos igualmente, as vezes só perseguição política ou profissional. (por: Claudinei Gonçalves)*
+mas nunca à favor de uma greve com qualquer tipo de manifestação ou passeata popular, mesmo que seja para reivindicar o que é meu de direito. Toda negociação traz uma solução em comum acordo, mas nem toda greve traz solução benéfica para todos igualmente, às vezes só perseguição política ou profissional. (por: Claudinei Gonçalves)

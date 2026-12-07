@@ -6,7 +6,7 @@ updatedDate: "2013-05-01T00:36:08.128Z"
 bloggerPath: "2011/04/te-adoro-recados-para-orkut-te-adoro.html"
 kind: "ensaio"
 tags: ["Amor & Sentimentos"]
-excerpt: ""
+excerpt: "[](http://www.recadosglitter.com/)"
 readingTime: 1
 draft: false
 isAuthor: false

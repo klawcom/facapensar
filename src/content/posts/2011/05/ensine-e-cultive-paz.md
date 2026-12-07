@@ -14,4 +14,4 @@ isAuthor: false
 
 "'O homem tem que estabelecer um final para a guerra, senão, a guerra estabelecerá um final para a humanidade.' (John F. Kennedy)
 
-'Nossos livros de escola glorificam a guerra e escondem seus horrores. Eles incutem ódio nas veias das crianças. Eu preferiria ensinar paz do que guerra. Eu preferiria incutir amor do que ódio.' (Albert Einstein)"
+'Nossos livros de escola glorificam a guerra e escondem seus horrores. Eles incutem ódio nas veias das crianças. Eu preferiria ensinar paz do que guerra. Eu preferiria incutir amor do que ódio.'" (Albert Einstein)

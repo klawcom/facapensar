@@ -15,4 +15,4 @@ isAuthor: false
 "‎"Olhe o passado de seus pensamentos, de modo que você pode
 beber o néctar puro deste momento. "
 
-\- Rumi"
+- Rumi"

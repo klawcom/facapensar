@@ -20,4 +20,4 @@ mineiro pode chegar a chefe de
 mina, que um filho de
 trabalhadores rurais pode chegar a
 presidente de uma grande nação.
-Mandela , Nelson
+Mandela, Nelson

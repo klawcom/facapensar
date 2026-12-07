@@ -19,4 +19,4 @@ abismo do seu nada, não reflete
 sobre o seu conhecimento, porque o
 verdadeiro humilde não presume
 que o seja.
-Bernardes , (Pd.) Manuel
+Bernardes, (Pd.) Manuel

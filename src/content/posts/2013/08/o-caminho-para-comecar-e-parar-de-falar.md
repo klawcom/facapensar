@@ -13,4 +13,4 @@ isAuthor: false
 ---
 
 O caminho para começar é parar de falar e começar a fazer."
-\- Walt Disney
+- Walt Disney

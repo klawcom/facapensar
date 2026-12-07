@@ -27,7 +27,7 @@ const related = allPosts
   .slice(0, 3);
 ---
 
-<BaseLayout title={`${post.data.title} — Faça Pensar`} description={post.data.excerpt || post.data.title} showSidebar={false}>
+<BaseLayout title={`${post.data.title} — Faça Pensar`} description={post.data.excerpt || post.data.title}>
   <article style="max-width: 740px; margin: 0 auto;">
     <div style="margin-bottom: 1.5rem;">
       <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; color: var(--text-muted); font-size: 0.88rem; margin-bottom: 0.85rem;">

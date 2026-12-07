@@ -13,4 +13,4 @@ isAuthor: false
 ---
 
 Eu estava em silêncio sem querer, encontrei um retrato seu, dentro do meu coração.
-\- Rhenan Carvalho
+- Rhenan Carvalho

@@ -20,10 +20,10 @@ export const getStaticPaths = (async () => {
 const { tag, posts, allTags } = Astro.props;
 ---
 
-<BaseLayout title={`${tag.name} — Temas — Faça Pensar`} activeNav="temas" activeTheme={tag.slug}>
-  <div class="filter-dock" style="margin-bottom: 1.25rem;">
+<BaseLayout title={`${tag.name} — Coleções — Faça Pensar`} activeNav="temas">
+  <div class="smart-dock" style="margin-bottom: 1.35rem;">
     <div class="dock-pills">
-      <a href={withBase('/')} class="dock-pill">Todos</a>
+      <a href={withBase('/')} class="dock-pill">Início</a>
       {allTags.map((t) => (
         <a href={withBase(`/temas/${t.slug}`)} class:list={['dock-pill', { active: t.slug === tag.slug }]}>
           <span>{t.icon}</span>
@@ -34,12 +34,12 @@ const { tag, posts, allTags } = Astro.props;
   </div>
 
   <header class="card" style="margin-bottom: 1.5rem;">
-    <span class="badge badge-ensaio" style="margin-bottom: 0.55rem;">{tag.icon} Tema</span>
-    <h1 style="font-size: 1.85rem; font-weight: 800; margin: 0 0 0.25rem; letter-spacing: -0.02em;">{tag.name}</h1>
-    <p style="color: var(--text-muted); margin: 0;">{posts.length} publicações encontradas.</p>
+    <div class="card-eyebrow">{tag.icon} Coleção</div>
+    <h1 style="font-size: 1.85rem; font-weight: 700; margin: 0 0 0.25rem; letter-spacing: -0.025em;">{tag.name}</h1>
+    <p style="color: var(--text-muted); margin: 0;">{posts.length} itens selecionados.</p>
   </header>
 
-  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1rem;">
+  <div class="bento-grid">
     {posts.map((post) => <PostCard post={post} />)}
   </div>
 </BaseLayout>

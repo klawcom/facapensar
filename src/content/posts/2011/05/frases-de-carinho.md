@@ -12,5 +12,4 @@ draft: false
 isAuthor: false
 ---
 
-"'Muito freqüentemente, nós subestimamos o poder do carinho, de um sorriso, uma palavra amável, um ombro amigo, dar ouvidos, um elogio honesto, ou o menor ato de dedicação, pois todos têm o poder de transformar uma vida.'
-(Leo Buscaglia)"
+"'Muito freqüentemente, nós subestimamos o poder do carinho, de um sorriso, uma palavra amável, um ombro amigo, dar ouvidos, um elogio honesto, ou o menor ato de dedicação, pois todos têm o poder de transformar uma vida.'" (Leo Buscaglia)

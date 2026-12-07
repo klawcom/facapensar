@@ -18,4 +18,4 @@ homens exemplares. Há só leis que
 substituem o exemplo; há só alíneas
 morais que estão em vez dos atos
 reais e da sua humanidade.
-Bessa-Luís , Agustina
+Bessa-Luís, Agustina

@@ -13,4 +13,4 @@ isAuthor: false
 ---
 
 "Um homem pode morrer, lutar, falhar, até mesmo ser esquecido, mas sua idéia pode modificar o mundo mesmo tendo passado 400 anos."
-\- V de Vingança
+- V de Vingança

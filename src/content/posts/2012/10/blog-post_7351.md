@@ -18,4 +18,4 @@ serem os estúpidos os que têm a
 certeza, enquanto os que possuem
 imaginação e inteligência se
 debatem em dúvidas e indecisões.
-Russell , Bertrand
+Russell, Bertrand

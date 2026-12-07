@@ -16,4 +16,4 @@ A palavra coragem é muito interessante. Ela vem da raiz latina cor, que signifi
 O caminho do coração é o caminho
 
 da coragem. É viver na insegurança, é viver no amor e confiar, é enfrentar o desconhecido. É deixar o passado para trás e deixar o futuro ser. Coragem é seguir trilhas perigosas. A vida é perigosa. E só os covardes podem evitar o perigo – mas aí já estão mortos. A pessoa que está viva, realmente viva, sempre enfrentará o desconhecido. O perigo está presente, mas ela assumirá o risco. O coração está sempre pronto para enfrentar riscos; o coração é um jogador. A cabeça é um homem de negócios. Ela sempre calcula – ela é astuta. O coração nunca calcula nada.
-\- Osho
+- Osho

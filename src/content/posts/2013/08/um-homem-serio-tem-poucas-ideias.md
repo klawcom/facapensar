@@ -13,4 +13,4 @@ isAuthor: false
 ---
 
 "Um homem sério tem poucas ideias. Um homem de ideias nunca é sério."
-\- Paul Valéry
+- Paul Valéry

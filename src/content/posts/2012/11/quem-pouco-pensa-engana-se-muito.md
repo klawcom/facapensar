@@ -6,10 +6,10 @@ updatedDate: "2012-11-13T17:51:27.998Z"
 bloggerPath: "2012/11/quem-pouco-pensa-engana-se-muito.html"
 kind: "pensamento"
 tags: ["Reflexões & Vida","Sociedade & Crítica"]
-excerpt: "Quem pouco pensa, engana-se muito. Vinci , Leonardo da"
+excerpt: "Quem pouco pensa, engana-se muito. Vinci, Leonardo da"
 readingTime: 1
 draft: false
 isAuthor: false
 ---
 
-Quem pouco pensa, engana-se muito. Vinci , Leonardo da
+Quem pouco pensa, engana-se muito. Vinci, Leonardo da

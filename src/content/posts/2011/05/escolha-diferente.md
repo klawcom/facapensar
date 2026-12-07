@@ -6,7 +6,7 @@ updatedDate: "2011-09-07T19:30:32.762Z"
 bloggerPath: "2011/05/escolha-diferente.html"
 kind: "pensamento"
 tags: ["Amor & Sentimentos"]
-excerpt: "\"'Voces riem de mim por eu ser diferente e eu rio de voces por serem todos iguais'\"( Miro Granemann Gonçalves (Biólogo) )"
+excerpt: "\"'Voces riem de mim por eu ser diferente e eu rio de voces por serem todos iguais'\" ( Miro Granemann Gonçalves (Biólogo) )"
 readingTime: 1
 draft: false
 isAuthor: false

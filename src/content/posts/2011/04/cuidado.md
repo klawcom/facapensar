@@ -12,4 +12,4 @@ draft: false
 isAuthor: false
 ---
 
-***"Cuidado... ao dizer alguma coisa, cuide para que suas palavras não sejam piores que o seu silêncio."*** **(Autor desconhecido)**
+"Cuidado... ao dizer alguma coisa, cuide para que suas palavras não sejam piores que o seu silêncio."*** **(Autor desconhecido)

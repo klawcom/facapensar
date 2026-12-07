@@ -12,4 +12,4 @@ draft: false
 isAuthor: false
 ---
 
-*Meça duas vezes, corte uma.*
+Meça duas vezes, corte uma.

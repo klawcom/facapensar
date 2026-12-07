@@ -6,7 +6,7 @@ updatedDate: "2011-09-07T19:17:58.324Z"
 bloggerPath: "2011/09/tempo-ao-amigos.html"
 kind: "ensaio"
 tags: ["Amor & Sentimentos"]
-excerpt: "“É muito egoísmo querer ter amigos; sem antes nos perguntarmos se algum dia, nós, os solitários do mundo, tivermos a disponibilidade de sermos amigos de…"
+excerpt: "- “É muito egoísmo querer ter amigos; sem antes nos perguntarmos se algum dia, nós, os solitários do mundo, tivermos a disponibilidade de sermos amigos de…"
 readingTime: 1
 draft: false
 isAuthor: false

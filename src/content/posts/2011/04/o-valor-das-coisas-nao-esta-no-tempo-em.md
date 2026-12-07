@@ -12,7 +12,7 @@ draft: false
 isAuthor: false
 ---
 
-***"O valor das coisas não está no tempo em que elas duram,***
+"O valor das coisas não está no tempo em que elas duram,***
 
 ***
 
@@ -23,5 +23,3 @@ Por isso existem momentos inesquecíveis,
 coisas inexplicáveis e pessoas incomparáveis".
 
 (Fernando Pessoa)
-
-***

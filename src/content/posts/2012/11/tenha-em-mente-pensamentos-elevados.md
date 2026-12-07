@@ -6,10 +6,10 @@ updatedDate: "2012-11-13T17:48:26.048Z"
 bloggerPath: "2012/11/tenha-em-mente-pensamentos-elevados.html"
 kind: "pensamento"
 tags: ["Reflexões & Vida"]
-excerpt: "Tenha em mente pensamentos elevados, eles contribuirão para formar a sua personalidade. Le Bon , Gustave"
+excerpt: "Tenha em mente pensamentos elevados, eles contribuirão para formar a sua personalidade. Le Bon, Gustave"
 readingTime: 1
 draft: false
 isAuthor: false
 ---
 
-Tenha em mente pensamentos elevados, eles contribuirão para formar a sua personalidade. Le Bon , Gustave
+Tenha em mente pensamentos elevados, eles contribuirão para formar a sua personalidade. Le Bon, Gustave

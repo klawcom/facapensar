@@ -6,13 +6,11 @@ interface Props {
   title?: string;
   description?: string;
   activeNav?: 'inicio' | 'ensaios' | 'pensamentos' | 'temas' | 'arquivo' | 'sobre' | 'busca';
-  activeTheme?: string;
-  showSidebar?: boolean;
 }
 
 const {
-  title = 'Faça Pensar — Frases, pensamentos e reflexões',
-  description = 'Ideias, pensamentos, citações, conhecimentos e sonhos. Tudo o que você precisa para se tornar uma pessoa crítica, ativa, prudente, confiante e mais responsável.',
+  title = 'Faça Pensar — Ideias, Reflexões & Perspectivas',
+  description = 'Ideias, pensamentos, citações e perspectivas para pensar com clareza.',
   activeNav,
 } = Astro.props;
 ---
@@ -54,18 +52,17 @@ const {
 
         <nav class="top-nav-links" aria-label="Menu principal">
           <a href={withBase('/')} class:list={['top-nav-link', { active: activeNav === 'inicio' }]}>Início</a>
-          <a href={withBase('/pensamentos')} class:list={['top-nav-link', { active: activeNav === 'pensamentos' }]}>Pensamentos</a>
-          <a href={withBase('/ensaios')} class:list={['top-nav-link', { active: activeNav === 'ensaios' }]}>Textos</a>
-          <a href={withBase('/temas')} class:list={['top-nav-link', { active: activeNav === 'temas' }]}>Temas</a>
-          <a href={withBase('/arquivo')} class:list={['top-nav-link', { active: activeNav === 'arquivo' }]}>Arquivo</a>
+          <a href={withBase('/temas')} class:list={['top-nav-link', { active: activeNav === 'temas' }]}>Coleções</a>
+          <a href={withBase('/ensaios')} class:list={['top-nav-link', { active: activeNav === 'ensaios' }]}>Artigos</a>
+          <a href={withBase('/pensamentos')} class:list={['top-nav-link', { active: activeNav === 'pensamentos' }]}>Explorar</a>
         </nav>
 
         <div class="top-actions">
-          <button type="button" id="open-search-btn" class="icon-btn" aria-label="Buscar no blog">
-            <span>🔍 Buscar</span>
-            <span class="kbd">/</span>
+          <button type="button" id="open-search-btn" class="icon-btn" aria-label="Spotlight">
+            <span>🔍</span>
+            <span class="kbd">⌘K</span>
           </button>
-          <button type="button" id="theme-toggle-btn" class="icon-btn" aria-label="Alternar tema claro/escuro" title="Alternar claro/escuro">
+          <button type="button" id="theme-toggle-btn" class="icon-btn" aria-label="Alternar tema" title="Alternar claro/escuro">
             <span id="theme-icon">🌙</span>
           </button>
         </div>
@@ -79,41 +76,67 @@ const {
 
     <footer class="slim-footer">
       <div class="container slim-footer-inner">
-        <span>
-          <strong style="color: var(--text);">Faça Pensar</strong> · Pense, e faça pensar — por Claudinei Lima · 985 publicações
-        </span>
+        <span><strong style="color: var(--text);">Faça Pensar</strong> · Claudinei Lima</span>
         <div class="slim-footer-links">
           <a href={withBase('/sobre')}>Sobre</a>
-          <a href={withBase('/temas')}>Temas</a>
-          <a href={withBase('/arquivo')}>Arquivo</a>
+          <a href={withBase('/temas')}>Coleções</a>
           <a href={withBase('/busca')}>Busca</a>
           <a href={withBase('/rss.xml')}>RSS</a>
         </div>
       </div>
     </footer>
 
+    <!-- Apple Spotlight Smart Search -->
     <dialog id="search-dialog" class="search-dialog">
       <form id="modal-search-form" style="padding: 0.9rem 1.15rem; border-bottom: 1px solid var(--border); display: flex; gap: 0.65rem; align-items: center;">
         <span>🔍</span>
         <input
           id="modal-search-input"
           type="search"
-          placeholder="Buscar frases, pensamentos, autores ou temas..."
+          placeholder="Buscar ideias, temas ou autores..."
           autocomplete="off"
           style="flex: 1; border: 0; outline: none; background: transparent; color: var(--text); font-size: 1rem; font-family: inherit;"
         />
-        <button type="submit" class="btn btn-primary" style="padding: 0.35rem 0.85rem; font-size: 0.8rem;">Pesquisar</button>
+        <button type="submit" class="btn btn-primary" style="padding: 0.34rem 0.85rem; font-size: 0.8rem;">Buscar</button>
         <button type="button" id="close-search-btn" class="icon-btn" style="padding: 0.25rem 0.6rem;">Esc</button>
       </form>
-      <div id="modal-search-results" style="padding: 0.75rem 1.25rem 1.25rem; max-height: 60vh; overflow-y: auto;">
-        <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0.5rem 0;">
-          Digite para filtrar ou pressione <strong>Enter</strong> para abrir todas as frases encontradas.
-        </p>
+      <div id="modal-search-results" style="padding: 0.75rem 1.15rem 1.15rem; max-height: 60vh; overflow-y: auto;">
+        <div style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 0.5rem;">
+          Atalhos inteligentes
+        </div>
+        <div style="display: grid; gap: 0.35rem;">
+          <a href={withBase('/temas')} class="dock-pill" style="justify-content: space-between; border-radius: 12px;">
+            <span>✨ Explorar Coleções</span><span style="opacity:0.6;">→</span>
+          </a>
+          <a href={withBase('/ensaios')} class="dock-pill" style="justify-content: space-between; border-radius: 12px;">
+            <span>📝 Artigos e Reflexões</span><span style="opacity:0.6;">→</span>
+          </a>
+          <a href={withBase('/pensamentos')} class="dock-pill" style="justify-content: space-between; border-radius: 12px;">
+            <span>💬 Acervo de Frases</span><span style="opacity:0.6;">→</span>
+          </a>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Quick-Read Liquid Glass Sheet -->
+    <dialog id="quick-read-dialog" class="quick-dialog">
+      <div style="padding: 1.1rem 1.35rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;">
+        <span id="qr-theme" class="badge badge-ensaio">Insight</span>
+        <button type="button" id="qr-close-btn" class="icon-btn">✕</button>
+      </div>
+      <div style="padding: 1.5rem 1.45rem;">
+        <h3 id="qr-title" style="font-size: 1.25rem; font-weight: 700; margin: 0 0 0.75rem; letter-spacing: -0.02em;"></h3>
+        <p id="qr-body" style="font-size: 1.06rem; line-height: 1.7; margin: 0 0 1.4rem; color: var(--text);"></p>
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.6rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+          <button type="button" id="qr-copy-btn" class="btn" style="font-size: 0.82rem; padding: 0.42rem 0.9rem;">📋 Copiar</button>
+          <a id="qr-open-link" href={withBase('/')} class="btn btn-primary" style="font-size: 0.82rem; padding: 0.42rem 1rem;">Abrir página completa →</a>
+        </div>
       </div>
     </dialog>
 
     <script is:inline define:vars={{ BASE_URL }}>
       (function () {
+        // Theme toggle
         const toggleBtn = document.getElementById('theme-toggle-btn');
         const themeIcon = document.getElementById('theme-icon');
         function syncIcon() {
@@ -128,9 +151,20 @@ const {
           syncIcon();
         });
 
+        // Apple Liquid Glass pointer specular sheen
+        document.addEventListener('pointermove', function (e) {
+          const card = e.target.closest('.card, .glass-interactive');
+          if (!card) return;
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+        });
+
+        // Global copy-quote handler
         document.addEventListener('click', async function (e) {
           const btn = e.target.closest('[data-copy-quote]');
           if (!btn) return;
+          e.stopPropagation();
           const text = btn.getAttribute('data-copy-quote') || '';
           try {
             await navigator.clipboard.writeText(text);
@@ -140,12 +174,43 @@ const {
           } catch (_) {}
         });
 
+        // Quick-Read Liquid Glass Sheet
+        const qrDialog = document.getElementById('quick-read-dialog');
+        const qrTheme = document.getElementById('qr-theme');
+        const qrTitle = document.getElementById('qr-title');
+        const qrBody = document.getElementById('qr-body');
+        const qrCopyBtn = document.getElementById('qr-copy-btn');
+        const qrOpenLink = document.getElementById('qr-open-link');
+        const qrCloseBtn = document.getElementById('qr-close-btn');
+
+        document.addEventListener('click', function (e) {
+          const trigger = e.target.closest('[data-quick-read]');
+          if (!trigger || e.target.closest('a, button')) return;
+          if (!qrDialog) return;
+          const title = trigger.getAttribute('data-qr-title') || '';
+          const body = trigger.getAttribute('data-qr-body') || title;
+          const theme = trigger.getAttribute('data-qr-theme') || 'Insight';
+          const url = trigger.getAttribute('data-qr-url') || `${BASE_URL}/`;
+          qrTheme.textContent = theme;
+          qrTitle.textContent = title;
+          qrBody.textContent = body;
+          qrCopyBtn.setAttribute('data-copy-quote', body);
+          qrOpenLink.setAttribute('href', url);
+          qrDialog.showModal();
+        });
+        qrCloseBtn?.addEventListener('click', () => qrDialog?.close());
+        qrDialog?.addEventListener('click', (e) => {
+          if (e.target === qrDialog) qrDialog.close();
+        });
+
+        // Spotlight Search Dialog
         const dialog = document.getElementById('search-dialog');
         const form = document.getElementById('modal-search-form');
         const openBtn = document.getElementById('open-search-btn');
         const closeBtn = document.getElementById('close-search-btn');
         const input = document.getElementById('modal-search-input');
         const resultsEl = document.getElementById('modal-search-results');
+        const defaultResultsHtml = resultsEl?.innerHTML || '';
         let indexCache = null;
 
         function esc(str) {
@@ -181,7 +246,10 @@ const {
         });
 
         document.addEventListener('keydown', (e) => {
-          if (e.key === '/' && !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName || '')) {
+          const isShortcut =
+            ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') ||
+            (e.key === '/' && !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName || ''));
+          if (isShortcut) {
             e.preventDefault();
             openSearch();
           }
@@ -190,7 +258,7 @@ const {
         input?.addEventListener('input', async () => {
           const q = input.value.trim().toLowerCase();
           if (q.length < 2) {
-            resultsEl.innerHTML = '<p style="color: var(--text-muted); font-size: 0.9rem; margin: 0.5rem 0;">Digite para filtrar ou pressione <strong>Enter</strong> para abrir todas as frases encontradas.</p>';
+            resultsEl.innerHTML = defaultResultsHtml;
             return;
           }
           const data = await loadIndex();
@@ -207,18 +275,15 @@ const {
 
           const viewAllHref = `${BASE_URL}/busca?q=${encodeURIComponent(input.value.trim())}`;
           resultsEl.innerHTML = `
-            <div style="display:flex; justify-content:space-between; align-items:center; padding: 0.25rem 0 0.65rem; border-bottom: 1px solid var(--border); font-size: 0.84rem;">
-              <span style="color: var(--text-muted);">${matches.length} resultado(s)</span>
-              <a href="${viewAllHref}" style="font-weight: 700;">Ver todos os ${matches.length} resultados (Enter) →</a>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding: 0.25rem 0 0.65rem; border-bottom: 1px solid var(--border); font-size: 0.82rem;">
+              <span style="color: var(--text-muted);">${matches.length} encontrado(s)</span>
+              <a href="${viewAllHref}" style="font-weight: 700;">Ver todos (Enter) →</a>
             </div>
-          ` + matches.slice(0, 15).map((m) => `
-            <a href="${esc(m.url)}" style="display: block; padding: 0.7rem 0.5rem; border-bottom: 1px solid var(--border); color: inherit; text-decoration: none;">
-              <div style="display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.76rem; color: var(--text-muted);">
-                <span>${m.kind === 'ensaio' ? 'Texto' : 'Pensamento'}</span>
-                <span>${esc(m.tags.slice(0, 2).join(', '))}</span>
-              </div>
-              <div style="font-size: 0.98rem; font-weight: 700; margin: 0.15rem 0;">${esc(m.title)}</div>
-              <div style="font-size: 0.84rem; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${esc(m.excerpt)}</div>
+          ` + matches.slice(0, 14).map((m) => `
+            <a href="${esc(m.url)}" style="display: block; padding: 0.65rem 0.5rem; border-bottom: 1px solid var(--border); color: inherit; text-decoration: none;">
+              <div style="font-size: 0.72rem; font-weight: 600; color: var(--accent-strong);">${esc(m.tags[0] || 'Ideia')}</div>
+              <div style="font-size: 0.95rem; font-weight: 600; margin: 0.1rem 0;">${esc(m.title)}</div>
+              <div style="font-size: 0.82rem; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${esc(m.excerpt)}</div>
             </a>
           `).join('');
         });

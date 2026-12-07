@@ -12,4 +12,4 @@ draft: false
 isAuthor: false
 ---
 
-*"Se um pouco de conhecimento é perigoso, onde está o homem que conhece tanto a ponto de estar fora de perigo? " Thomas Huxley*
+"Se um pouco de conhecimento é perigoso, onde está o homem que conhece tanto a ponto de estar fora de perigo? " Thomas Huxley

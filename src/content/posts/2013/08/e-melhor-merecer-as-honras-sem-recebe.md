@@ -13,4 +13,4 @@ isAuthor: false
 ---
 
 "É melhor merecer as honras sem recebê-las do que recebê-las sem merecer".
-\- Mark Twain
+- Mark Twain

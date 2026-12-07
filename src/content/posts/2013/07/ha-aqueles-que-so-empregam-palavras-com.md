@@ -13,4 +13,4 @@ isAuthor: false
 ---
 
 Há aqueles que só empregam palavras com o objetivo de disfarçar seus pensamentos.
-\- Voltaire
+- Voltaire

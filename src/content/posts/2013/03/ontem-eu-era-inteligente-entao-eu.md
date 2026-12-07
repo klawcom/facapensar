@@ -14,4 +14,4 @@ isAuthor: false
 
 Ontem eu era inteligente, então eu queria mudar o mundo. Hoje eu sou sábio, então eu estou mudando a mim mesmo.
 
-\- Rumi
+- Rumi

@@ -12,4 +12,4 @@ draft: false
 isAuthor: false
 ---
 
-*"Sempre que lhe perguntarem se você sabe fazer um trabalho, diga que sim — e apresse-se em descobrir como executá-lo. " Theodore Roosevelt*
+"Sempre que lhe perguntarem se você sabe fazer um trabalho, diga que sim — e apresse-se em descobrir como executá-lo. " Theodore Roosevelt

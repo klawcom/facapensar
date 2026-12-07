@@ -14,7 +14,7 @@ isAuthor: false
 
 Carta de Sigmund Freud a Martha Bernays, 19 de Junho 1882 (excerto)
 
-Quando tu voltares, querida rapariga, já terei vencido a timidez e estranheza que até agora me inibiu perante a tua presença. Iremos sentar-nos de novo sozinhos naquele pequeno quarto agradável, vais-te sentar naquela poltrona castanha , eu estarei a teus pés no banquinho redondo, e falaremos do tempo em que não existirá diferença entre noite e dia, onde não existirão intrusos nem despedidas, nem preocupações que nos
+Quando tu voltares, querida rapariga, já terei vencido a timidez e estranheza que até agora me inibiu perante a tua presença. Iremos sentar-nos de novo sozinhos naquele pequeno quarto agradável, vais-te sentar naquela poltrona castanha, eu estarei a teus pés no banquinho redondo, e falaremos do tempo em que não existirá diferença entre noite e dia, onde não existirão intrusos nem despedidas, nem preocupações que nos
 separem.
 
 A tua amorosa fotografia. No início, quando eu tinha o original à minha frente não pensei nada sobre a mesma; mas agora, quanto mais olho para ela mais esta se assemelha ao objecto amado; espero que o rosto pálido se transforme na cor das nossas rosas, e que os braços delicados se desprendam da superfície e prendam a minha mão; mas a imagem preciosa não se move, parece apenas dizer: «Paciência! Paciência” Eu sou apenas um símbolo, uma sombra no papel; a tua amada irá voltar, e depois podes negligenciar-me de novo».

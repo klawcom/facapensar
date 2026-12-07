@@ -42,7 +42,7 @@ Mas e daí? Seja ridículo, mas seja feliz e não seja frustrado. "Pague mico", 
 
 Você vai descobrir mais cedo ou mais tarde que o tempo pra ser feliz é curto, e cada instante que vai embora não volta mais...
 
-Perceba aquela pessoa que passou hoje por você na rua, talvez nunca mais volte a vê-la, ou talvez a pessoa que nada tem haver com o que imaginou mas que pode ser a mulher da sua vida. E, quem sabe ali estivesse a oportunidade de um sorriso a dois... Quem disse que ser adulto é ser ranzinza ?
+Perceba aquela pessoa que passou hoje por você na rua, talvez nunca mais volte a vê-la, ou talvez a pessoa que nada tem haver com o que imaginou mas que pode ser a mulher da sua vida. E, quem sabe ali estivesse a oportunidade de um sorriso a dois... Quem disse que ser adulto é ser ranzinza?
 
 Um ditado tibetano diz: "Se um problema é grande demais, não pense nele... E, se ele é pequeno demais, pra quê pensar nele?"
 

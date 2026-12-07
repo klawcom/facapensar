@@ -12,7 +12,7 @@ draft: false
 isAuthor: false
 ---
 
-*O céu estava claro,
+O céu estava claro,
 A lua quase dourada...
 Ali no campo, eu e ela,
 E não se via mais nada!
@@ -42,4 +42,4 @@ Que eu tirei leite de uma vaca!!!
 Você pensou que fosse o quê?
 Malicioso(a)...*
 
-*Fonte: ( [http://www.belasmensagens.com.br/mensagens/humor/02.php](http://www.orkut.com.br/Interstitial?u=http://www.belasmensagens.com.br/mensagens/humor/02.php&t=ANh8ZZoWvXAdGQV4IeoKJrqPhhrPue2VMxVF6BHPOhTLLepkcou6qJpV89btnA5JBcIcq4CgFTjFWubyjMexdr4Egu0z4qwcLwAAAAAAAAAA) )*
+Fonte: ( [http://www.belasmensagens.com.br/mensagens/humor/02.php](http://www.orkut.com.br/Interstitial?u=http://www.belasmensagens.com.br/mensagens/humor/02.php&t=ANh8ZZoWvXAdGQV4IeoKJrqPhhrPue2VMxVF6BHPOhTLLepkcou6qJpV89btnA5JBcIcq4CgFTjFWubyjMexdr4Egu0z4qwcLwAAAAAAAAAA) )

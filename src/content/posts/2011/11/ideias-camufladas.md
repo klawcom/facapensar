@@ -13,4 +13,4 @@ isAuthor: true
 ---
 
 "Nem sempre escrevemos o que as outras pessoas querem ler, da mesma forma que, quase nunca escrevemos o que pensamos de verdade. Estamos sempre
-camuflando nossas ideias. (Claudinei Gonçalves)"
+camuflando nossas ideias." (Claudinei Gonçalves)

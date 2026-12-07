@@ -6,13 +6,13 @@ updatedDate: "2013-06-04T16:34:44.767Z"
 bloggerPath: "2011/05/seu-eu-morrer-antes-de-voce.html"
 kind: "ensaio"
 tags: ["Reflexões & Vida"]
-excerpt: "Se eu morrer antes de você , faça-me um favor: Chore o quanto quiser, mas não brigue com Deus por Ele haver me levado. Se não quiser chorar, não chore. Se…"
+excerpt: "Se eu morrer antes de você, faça-me um favor: Chore o quanto quiser, mas não brigue com Deus por Ele haver me levado. Se não quiser chorar, não chore. Se…"
 readingTime: 2
 draft: false
 isAuthor: false
 ---
 
-Se eu morrer antes de você , faça-me um favor:
+Se eu morrer antes de você, faça-me um favor:
 
 Chore o quanto quiser,
 
@@ -59,5 +59,5 @@ a amizade que aqui nos preparou para Ele.
 Você acredita nessas coisas?
 Então ore para que nós vivamos como quem sabe que vai morrer um dia
 
-*,e que morramos como quem soube viver direito.*
-*(Chico Xavier)*
+,e que morramos como quem soube viver direito.
+*(Chico Xavier)

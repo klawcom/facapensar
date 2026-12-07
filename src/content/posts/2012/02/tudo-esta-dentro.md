@@ -12,4 +12,4 @@ draft: false
 isAuthor: false
 ---
 
-"A gente descobri, um pouco tarde, que tudo está dentro, nada está fora. As respostas, estão dentro, o conforto, o sossego, a verdade, estão tudo por dentro. Nada está por fora. A segurança, o oásis, o alívio, a certeza, a paz. Tudo está dentro, não encontramos por fora. A alegria, a força, o impeto, o amor. São coisas que só mesmo encontramos por dentro, jamais por fora. (Grace Kelly Ferreira)"
+"A gente descobri, um pouco tarde, que tudo está dentro, nada está fora. As respostas, estão dentro, o conforto, o sossego, a verdade, estão tudo por dentro. Nada está por fora. A segurança, o oásis, o alívio, a certeza, a paz. Tudo está dentro, não encontramos por fora. A alegria, a força, o impeto, o amor. São coisas que só mesmo encontramos por dentro, jamais por fora. " (Grace Kelly Ferreira)

@@ -18,4 +18,4 @@ inconscientemente no tédio. O tédio
 inventou os jogos, as distracções,
 os romances e o amor.
 "Brumas"
-Unamuno , Miguel
+Unamuno, Miguel

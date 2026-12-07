@@ -19,4 +19,4 @@ de superioridade na face do
 arrogante
 "Dicas Para Um Bom Relacionamento
 No Trabalho"
-Dantas , Inácio
+Dantas, Inácio

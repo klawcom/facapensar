@@ -6,12 +6,12 @@ updatedDate: "2013-06-03T21:56:45.946Z"
 bloggerPath: "2013/06/sou-terra-milagrosa-que-pelo-fogo-do.html"
 kind: "pensamento"
 tags: ["Amor & Sentimentos"]
-excerpt: "\"''Sou a terra milagrosa que pelo fogo do amor se elevou e tocou a mente do céu.'' - Rumi\""
+excerpt: "\"Sou a terra milagrosa que pelo fogo do amor se elevou e tocou a mente do céu.\" - Rumi\""
 readingTime: 1
 draft: false
 isAuthor: false
 ---
 
-"''Sou a terra milagrosa que pelo fogo do amor se elevou e tocou a mente do céu.''
+"Sou a terra milagrosa que pelo fogo do amor se elevou e tocou a mente do céu."
 
-\- Rumi"
+- Rumi"

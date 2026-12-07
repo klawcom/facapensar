@@ -13,4 +13,4 @@ isAuthor: false
 ---
 
 "A natureza deu-nos dois ouvidos e apenas uma língua, a fim de que possamos ouvir mais e falar menos."
-\- Zenão de Eleia
+- Zenão de Eleia

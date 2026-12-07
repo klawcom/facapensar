@@ -12,4 +12,4 @@ draft: false
 isAuthor: false
 ---
 
-"A lealdade jamais pode ser imposta pela força, pelo medo, pela insegurança ou pela intimidação. Ela é uma escolha que só os espiritos fortes têm coragem de fazer.'' Paulo Coelho
+"A lealdade jamais pode ser imposta pela força, pelo medo, pela insegurança ou pela intimidação. Ela é uma escolha que só os espiritos fortes têm coragem de fazer." Paulo Coelho

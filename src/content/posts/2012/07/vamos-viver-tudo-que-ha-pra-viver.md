@@ -16,4 +16,4 @@ isAuthor: false
 De gente fina, elegante e
 sincera, com habilidade, pra dizer mais sim do que não, não, não.. Hoje o tempo voa amor, escorre pelas mãos, mesmo sem se sentir, não há tempo
 que volte amor. Vamos viver tudo que há pra viver, vamos nos permitir.."
-\- Lulu Santos! :)
+- Lulu Santos! :)

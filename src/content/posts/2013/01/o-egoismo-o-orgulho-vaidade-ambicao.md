@@ -12,5 +12,4 @@ draft: false
 isAuthor: false
 ---
 
-"O egoísmo, o orgulho, a vaidade, a ambição, a cupidez, o ódio, a inveja, o ciúme, a maledicência são para a alma ervas venenosas das quais é preciso a cada dia arrancar algumas hastes, e que têm como contraveneno: a caridade e a humildade.
-(Allan Kardec)"
+"O egoísmo, o orgulho, a vaidade, a ambição, a cupidez, o ódio, a inveja, o ciúme, a maledicência são para a alma ervas venenosas das quais é preciso a cada dia arrancar algumas hastes, e que têm como contraveneno: a caridade e a humildade." (Allan Kardec)

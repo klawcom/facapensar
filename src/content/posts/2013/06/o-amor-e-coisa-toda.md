@@ -15,4 +15,4 @@ isAuthor: false
 "'O amor é a coisa toda.
 Estamos apenas em pedaços. "
 
-\- Rumi "
+- Rumi "

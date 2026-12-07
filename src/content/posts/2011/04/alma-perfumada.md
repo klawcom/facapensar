@@ -46,17 +46,17 @@ Ao lado delas,
 
 a gente se sente chegando em casa e trocando o salto pelo chinelo,
 
-[sonhando](http://www.belasmensagens.com.br/carinho/almas-perfumadas-832.html#) a maior tolice do mundo com o gozo de quem não liga pra isso.
+a maior tolice do mundo com o gozo de quem não liga pra isso.
 
 Ao lado delas,
 
-pode ser abril, mas parece manhã de Natal do tempo em que a gente acordava e encontrava o presente do [Papai](http://www.belasmensagens.com.br/carinho/almas-perfumadas-832.html#) Noel.
+pode ser abril, mas parece manhã de Natal do tempo em que a gente acordava e encontrava o presente do [Papai] Noel.
 
 Tem gente que tem cheiro das estrelas que Deus acendeu no céu e daquelas que conseguimos acender na Terra.
 
 Ao lado delas,
 
-a gente não acha que o [amor](http://www.belasmensagens.com.br/carinho/almas-perfumadas-832.html#) é possível,
+a gente não acha que o [amor] é possível,
 
 a gente tem certeza.
 
@@ -64,7 +64,7 @@ Ao lado delas,
 
 a gente se sente visitando um lugar feito de alegria,
 
-recebendo um [buquê](http://www.belasmensagens.com.br/carinho/almas-perfumadas-832.html#) de carinhos,
+recebendo um [buquê] de carinhos,
 
 abraçando um filhote de urso panda,
 

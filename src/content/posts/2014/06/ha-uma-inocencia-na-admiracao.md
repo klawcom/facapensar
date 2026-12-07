@@ -13,4 +13,4 @@ isAuthor: false
 ---
 
 Há uma inocência na admiração: é a daquele a quem ainda não passou pela cabeça que também ele poderia um dia ser admirado.
-\- Friedrich Nietzsche
+- Friedrich Nietzsche

@@ -6,11 +6,11 @@ updatedDate: "2011-12-12T04:14:03.833Z"
 bloggerPath: "2011/10/falsa-humildade.html"
 kind: "pensamento"
 tags: ["Reflexões & Vida"]
-excerpt: "\"\"A falsa humildade é puro orgulho.\" (Blaise Pascal)\""
+excerpt: "\"A falsa humildade é puro orgulho.\"\" (Blaise Pascal)"
 readingTime: 1
 draft: false
 isAuthor: false
 ---
 
-""A falsa humildade é puro
-orgulho." (Blaise Pascal)"
+"A falsa humildade é puro
+orgulho."" (Blaise Pascal)

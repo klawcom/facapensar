@@ -12,4 +12,4 @@ draft: false
 isAuthor: false
 ---
 
-*Os fracos nunca perdoam. O perdão é uma virtude dos fortes*
+Os fracos nunca perdoam. O perdão é uma virtude dos fortes

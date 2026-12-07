@@ -13,4 +13,4 @@ isAuthor: false
 ---
 
 Só há duas maneiras de viver a vida: a primeira é vivê-la como se os milagres não existissem. A segunda é vivê-la como se tudo fosse milagre.
-\- Albert Einstein
+- Albert Einstein

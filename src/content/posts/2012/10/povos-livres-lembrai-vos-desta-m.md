@@ -15,4 +15,4 @@ isAuthor: false
 Povos livres, lembrai-vos desta máxima: A
 liberdade pode ser conquistada, mas nunca
 recuperada.
-\-- Jean Jacques Rousseau
+-- Jean Jacques Rousseau

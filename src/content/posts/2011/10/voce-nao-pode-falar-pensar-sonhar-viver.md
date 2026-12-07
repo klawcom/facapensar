@@ -14,4 +14,4 @@ isAuthor: true
 
 Você não pode falar, pensar, sonhar, viver... Porque alguém pode ler teus lábios, escutar teus pensamentos, roubar teus sonhos e viver uma vida que você idealizou para si.
 
-\- Claudinei Gonçalves de Lima
+- Claudinei Gonçalves de Lima

@@ -18,7 +18,7 @@ Onde situar a mente - Takuan Soho
 
 “Então, onde situar a mente?”
 
-Eu respondi: “ Se não a situares em lugar nenhum, ela irá a todas as partes do seu corpo e o preencherá inteiramente. Dessa maneira,penetrando na sua mão, ela realizará a função da mão. Penetrando no pé , ela realizará função do pé. Penetrando no olho ela realizará
+Eu respondi: “ Se não a situares em lugar nenhum, ela irá a todas as partes do seu corpo e o preencherá inteiramente. Dessa maneira,penetrando na sua mão, ela realizará a função da mão. Penetrando no pé, ela realizará função do pé. Penetrando no olho ela realizará
 a função do olho.
 
 “Se tu te decidires por um lugar e lá situares a mente, ela será capturada por esse lugar e perderá sua função. Se a pessoa pensar, ela será capturada por seus pensamentos.

@@ -7,17 +7,15 @@ const posts = await getPublishedPosts();
 const ensaios = posts.filter((p) => p.data.kind === 'ensaio');
 ---
 
-<BaseLayout title="Ensaios e Textos — Faça Pensar" activeNav="ensaios">
-  <header style="margin-bottom: 2rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border);">
-    <span class="badge badge-ensaio" style="margin-bottom: 0.6rem;">{ensaios.length} textos longos & mídias</span>
-    <h1 style="font-size: 2.2rem; margin: 0 0 0.4rem;">Ensaios e Reflexões</h1>
-    <p style="color: var(--text-muted); margin: 0; max-width: 60ch;">
-      Textos mais desenvolvidos, crônicas, artigos e vídeos compartilhados ao longo da história do blog.
+<BaseLayout title="Artigos — Faça Pensar" activeNav="ensaios">
+  <header style="margin-bottom: 1.75rem;">
+    <h1 style="font-size: 2.1rem; font-weight: 700; margin: 0 0 0.35rem; letter-spacing: -0.03em;">Artigos e Reflexões</h1>
+    <p style="color: var(--text-muted); margin: 0;">
+      Textos aprofundados e perspectivas selecionadas.
     </p>
   </header>
 
-  <div style="display: grid; gap: 1.15rem;">
+  <div class="bento-grid">
     {ensaios.map((post) => <PostCard post={post} />)}
   </div>
 </BaseLayout>
-

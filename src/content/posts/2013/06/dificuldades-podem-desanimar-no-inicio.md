@@ -6,12 +6,12 @@ updatedDate: "2013-06-03T21:29:37.568Z"
 bloggerPath: "2013/06/dificuldades-podem-desanimar-no-inicio.html"
 kind: "pensamento"
 tags: ["Valores & Fé"]
-excerpt: "''Dificuldades podem desanimar no início, mas todas as dificuldades passa. Todo desespero é seguido por esperança, toda a escuridão é seguido pela luz do…"
+excerpt: "\"Dificuldades podem desanimar no início, mas todas as dificuldades passa. Todo desespero é seguido por esperança, toda a escuridão é seguido pela luz do…"
 readingTime: 1
 draft: false
 isAuthor: false
 ---
 
-''Dificuldades podem desanimar no início, mas todas as dificuldades passa. Todo desespero é seguido por esperança, toda a escuridão é seguido pela luz do sol. "
+"Dificuldades podem desanimar no início, mas todas as dificuldades passa. Todo desespero é seguido por esperança, toda a escuridão é seguido pela luz do sol. "
 
-\- Rumi
+- Rumi

@@ -12,4 +12,4 @@ draft: false
 isAuthor: false
 ---
 
-***"A imaginação é mais importante do que o conhecimento"***
+"A imaginação é mais importante do que o conhecimento"

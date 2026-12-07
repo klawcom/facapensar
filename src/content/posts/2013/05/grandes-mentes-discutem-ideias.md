@@ -14,4 +14,4 @@ isAuthor: false
 
 Grandes mentes discutem ideias, mentes medianas discutem eventos, mentes pequenas discutem pessoas.
 
-\- Eleanor Roosevelt
+- Eleanor Roosevelt

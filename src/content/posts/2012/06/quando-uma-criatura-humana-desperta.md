@@ -13,4 +13,4 @@ isAuthor: false
 ---
 
 Quando uma criatura humana desperta para um grande sonho e sobre ele lança toda a força de sua alma, todo o universo conspira a seu favor.
-\- Johann Goethe
+- Johann Goethe

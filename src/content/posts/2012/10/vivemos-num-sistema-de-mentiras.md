@@ -12,4 +12,4 @@ draft: false
 isAuthor: false
 ---
 
-Vivemos num sistema de mentiras organizadas, entrelaçadas umas nas outras. E o milagre é que, apesar de tudo, consigamos construir as nossas pequenas verdades, com as quais vivemos, e das quais vivemos. "Tabu/Sol (2008)" Saramago , José
+Vivemos num sistema de mentiras organizadas, entrelaçadas umas nas outras. E o milagre é que, apesar de tudo, consigamos construir as nossas pequenas verdades, com as quais vivemos, e das quais vivemos. "Tabu/Sol (2008)" Saramago, José

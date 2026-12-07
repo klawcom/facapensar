@@ -13,4 +13,4 @@ isAuthor: false
 ---
 
 Entre as palavras e as ideias detesto esta: tolerância. É uma palavra das sociedades morais em face da imoralidade que utilizam. É uma ideia de desdém; parecendo celeste, é diabólica; é um revestimento de desprezo, com a agravante de muita gente que o enverga ficar com a convicção de que anda vestida de raios de sol.
-"Sete Cartas a um Jovem Filósofo" Silva , Agostinho
+"Sete Cartas a um Jovem Filósofo" Silva, Agostinho

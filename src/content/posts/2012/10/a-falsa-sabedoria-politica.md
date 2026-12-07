@@ -40,5 +40,5 @@ Humanidade, embora o considerem
 como sabedoria política.
 Não podemos desesperar dos homens,
 pois nós próprios somos homens.
-\- Albert Einstein, in 'Como Vejo o
+- Albert Einstein, in 'Como Vejo o
 Mundo'

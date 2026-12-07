@@ -22,4 +22,4 @@ que tudo o que não é ela é fraco e
 não satisfaz a um homem de espírito
 que deseja fazer-se entender.
 "Os Caracteres"
-La Bruyère , Jean de
+La Bruyère, Jean de

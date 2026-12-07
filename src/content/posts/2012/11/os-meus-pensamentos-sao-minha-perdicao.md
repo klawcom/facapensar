@@ -6,10 +6,10 @@ updatedDate: "2012-11-13T17:48:26.065Z"
 bloggerPath: "2012/11/os-meus-pensamentos-sao-minha-perdicao.html"
 kind: "pensamento"
 tags: ["Reflexões & Vida"]
-excerpt: "Os meus pensamentos são a minha perdição. Diderot , Denis"
+excerpt: "Os meus pensamentos são a minha perdição. Diderot, Denis"
 readingTime: 1
 draft: false
 isAuthor: false
 ---
 
-Os meus pensamentos são a minha perdição. Diderot , Denis
+Os meus pensamentos são a minha perdição. Diderot, Denis

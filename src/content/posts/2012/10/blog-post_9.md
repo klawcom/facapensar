@@ -20,4 +20,4 @@ sociais, entendendo sempre com
 essa questão o que os outros devem
 fazer; ninguém se pergunta quais
 são as suas próprias obrigações.
-Tolstoi , Lev
+Tolstoi, Lev

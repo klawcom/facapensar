@@ -12,4 +12,4 @@ draft: false
 isAuthor: false
 ---
 
-“Se não consegues entender que o céu deve estar dentro de ti, é inútil buscá-lo acima das nuvens e ao lado das estrelas. Por mais que tenhas errado e erres, para ti haverá sempre esperança, enquanto te envergonhares de teus erros.” (Charles Chaplin)"
+“Se não consegues entender que o céu deve estar dentro de ti, é inútil buscá-lo acima das nuvens e ao lado das estrelas. Por mais que tenhas errado e erres, para ti haverá sempre esperança, enquanto te envergonhares de teus erros.” (Charles Chaplin)

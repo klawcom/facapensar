@@ -16,4 +16,4 @@ isAuthor: false
 
 'Qualquer coisa que encoraje o crescimento de laços emocionais tem que servir contra as guerras.' (Sigmund Freud)
 
-'Prefiro a paz mais injusta à mais justa das guerras.' (Cícero)"
+'Prefiro a paz mais injusta à mais justa das guerras.'" (Cícero)

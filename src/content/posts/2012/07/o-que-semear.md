@@ -6,10 +6,10 @@ updatedDate: "2012-07-16T21:50:40.038Z"
 bloggerPath: "2012/07/o-que-semear.html"
 kind: "pensamento"
 tags: ["Reflexões & Vida"]
-excerpt: "\"\"Podemos escolher o que semear, mas somos obrigados a colher aquilo de plantamos\" (Provérbio chinês)"
+excerpt: "\"Podemos escolher o que semear, mas somos obrigados a colher aquilo de plantamos\" (Provérbio chinês)"
 readingTime: 1
 draft: false
 isAuthor: false
 ---
 
-""Podemos escolher o que semear, mas somos obrigados a colher aquilo de plantamos" (Provérbio chinês)
+"Podemos escolher o que semear, mas somos obrigados a colher aquilo de plantamos" (Provérbio chinês)

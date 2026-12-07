@@ -13,4 +13,4 @@ isAuthor: false
 ---
 
 Não sou produto, e não vou ser rotulado. Não uso fantasia pra ser diferente. Seu figurino, não condiz com sua mente.
-\--Mila--
+--Mila--

@@ -20,6 +20,6 @@ Nós somos o que pensamos.
 Tudo o que somos surge com
 nossos pensamentos.
 Com nossos pensamentos fazemos
-o nosso mundo.''
+o nosso mundo."
 
 Siddhartha Gautam Buddha"

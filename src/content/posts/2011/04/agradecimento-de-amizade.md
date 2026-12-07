@@ -12,4 +12,4 @@ draft: false
 isAuthor: false
 ---
 
-"'Mesmo que tivesse em minhas mãos todo o perfume das rosas, toda a beleza do céu, toda a pureza dos anjos, toda a inocência das crianças, toda a grandeza do mar, toda a força das ondas, mesmo que eu tivesse todas as coisas belas da vida e todos os belos lugares do mundo nada teria sentido se eu não tivesse o presente mais valioso, mais nobre e mais sagrado que Deus pode me dar... Sua amizade!!! Eu só tenho a agradecer por você existir em minha vida!!!'" ([http://www.belasmensagens.com.br/frases-de-agradecimento.php](http://www.belasmensagens.com.br/frases-de-agradecimento.php))
+"'Mesmo que tivesse em minhas mãos todo o perfume das rosas, toda a beleza do céu, toda a pureza dos anjos, toda a inocência das crianças, toda a grandeza do mar, toda a força das ondas, mesmo que eu tivesse todas as coisas belas da vida e todos os belos lugares do mundo nada teria sentido se eu não tivesse o presente mais valioso, mais nobre e mais sagrado que Deus pode me dar... Sua amizade!!! Eu só tenho a agradecer por você existir em minha vida!!!'")

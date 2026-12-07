@@ -13,4 +13,4 @@ isAuthor: false
 ---
 
 "Quem quer ser sereno e puro precisa de apenas uma coisa: desapego. "
-\- Meister Eckhart
+- Meister Eckhart

@@ -6,10 +6,10 @@ updatedDate: "2012-11-06T22:25:35.851Z"
 bloggerPath: "2012/11/ter-uma-boa-reputa-n-diz-tudo-respeito.html"
 kind: "pensamento"
 tags: ["Sociedade & Crítica"]
-excerpt: "Ter uma boa reputação, não diz tudo a respeito da tua dignidade. E sim da sua discrisão. (Claudinei Lima)"
+excerpt: "Ter uma boa reputação, não diz tudo a respeito da tua dignidade. E sim da sua discrição. (Claudinei Lima)"
 readingTime: 1
 draft: false
 isAuthor: true
 ---
 
-Ter uma boa reputação, não diz tudo a respeito da tua dignidade. E sim da sua discrisão. (Claudinei Lima)
+Ter uma boa reputação, não diz tudo a respeito da tua dignidade. E sim da sua discrição. (Claudinei Lima)

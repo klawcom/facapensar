@@ -13,4 +13,4 @@ isAuthor: false
 ---
 
 "Procuro semear otimismo e plantar sementes de paz e justiça. Digo o que penso, com esperança. Penso no que faço, com fé. Faço o que devo fazer, com amor. Eu me esforço para ser cada dia melhor, pois bondade também se aprende. Mesmo quando tudo parece desabar, cabe a mim decidir entre rir ou chorar, ir ou ficar, desistir ou lutar; porque descobri, no caminho incerto da vida, que o mais importante é o decidir."
-\- Cora Coralina!
+- Cora Coralina!

@@ -46,4 +46,4 @@ não em voz alta as palavras, mas grandes ações.
 Viver na fé de que o mundo inteiro está do seu lado
 contanto que você é fiel ao melhor que há em você. "
 
-\- Christian D. Larson -
+- Christian D. Larson -

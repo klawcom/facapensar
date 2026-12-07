@@ -30,6 +30,4 @@ Sinto, mas tenho
 que dizer a verdade
 É tarde demais...
 
-Agora leia de baixo para cima e entenda.
-
-(Clarice Lispector)"
+Agora leia de baixo para cima e entenda." (Clarice Lispector)

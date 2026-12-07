@@ -6,10 +6,10 @@ updatedDate: "2012-11-13T17:48:26.032Z"
 bloggerPath: "2012/11/o-pensamento-faz-o-homem-por-isso-o-bom.html"
 kind: "pensamento"
 tags: ["Reflexões & Vida"]
-excerpt: "O pensamento faz o homem, por isso o bom pensamento é a coisa mais importante da vida. Allen , James"
+excerpt: "O pensamento faz o homem, por isso o bom pensamento é a coisa mais importante da vida. Allen, James"
 readingTime: 1
 draft: false
 isAuthor: false
 ---
 
-O pensamento faz o homem, por isso o bom pensamento é a coisa mais importante da vida. Allen , James
+O pensamento faz o homem, por isso o bom pensamento é a coisa mais importante da vida. Allen, James

@@ -6,7 +6,7 @@ updatedDate: "2012-11-08T01:44:00.655Z"
 bloggerPath: "2012/10/se-voc-pudesse-vender-sua-experi-pelo.html"
 kind: "pensamento"
 tags: ["Sabedoria & Cultura"]
-excerpt: "Se você pudesse vender a sua experiência pelo preço que ela lhe custou, ficaria rico. Morgan , J. P."
+excerpt: "Se você pudesse vender a sua experiência pelo preço que ela lhe custou, ficaria rico. Morgan, J. P."
 readingTime: 1
 draft: false
 isAuthor: false
@@ -15,4 +15,4 @@ isAuthor: false
 Se você pudesse vender a sua
 experiência pelo preço que ela lhe
 custou, ficaria rico.
-Morgan , J. P.
+Morgan, J. P.

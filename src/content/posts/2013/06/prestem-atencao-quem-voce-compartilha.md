@@ -17,4 +17,4 @@ Quanto mais você interagir intimamente com alguém, mais profunda será sua lig
 O que elas podem não perceber é que há energias que conseguem repelir a energia positiva e atrair, assim, energia negativa em sua vida.
 Eu sempre digo, nunca dormir com alguém que você não gostaria de ser.
 
-\- Lisa Patterson
+- Lisa Patterson

@@ -13,4 +13,4 @@ isAuthor: false
 ---
 
 "Nossa maior fraqueza está em desistir. O caminho mais certo para vencer é tentar mais uma vez".
-\- Thomas Edison
+- Thomas Edison

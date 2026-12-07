@@ -12,4 +12,4 @@ draft: false
 isAuthor: false
 ---
 
-*"Visão sem ação não passa de um sonho. Ação sem visão é só um passatempo. Visão com ação pode mudar o mundo" Joel Arthur Barker*
+"Visão sem ação não passa de um sonho. Ação sem visão é só um passatempo. Visão com ação pode mudar o mundo" Joel Arthur Barker

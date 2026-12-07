@@ -14,4 +14,4 @@ isAuthor: false
 
 “Quando agimos para satisfazer nossos desejos imediatos sem levar em conta os interesses dos outros, solapamos a possibilidade de uma felicidade duradoura.”
 
-\-Dalai Lama
+-Dalai Lama

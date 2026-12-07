@@ -39,4 +39,4 @@ Todos vão para um lugar; todos foram feitos do pó, e todos voltarão ao pó.
 Quem sabe que o fôlego do homem vai para cima, e que o fôlego dos animais vai para baixo da terra?
 Assim que tenho visto que não há coisa melhor do que alegrar-se o homem nas suas obras, porque essa é a sua porção; pois quem o fará voltar para ver o que será depois dele?
 
-\- Eclesiastes 3
+- Eclesiastes 3

@@ -23,7 +23,7 @@ Depois de dois anos, refletindo sobre a própria amarga derrota de ser 'rachado'
 'Tenho vergonha de mim mesmo, porque esta rachadura que eu tenho faz-me perder metade da água durante o caminho até a sua casa...'
 
 A velhinha sorriu:
-\-Reparaste que lindas flores há somente do teu lado do caminho? Eu sempre soube do teu defeito e portanto plantei sementes de flores na beira da estrada do teu lado. E todos os dias, enquanto a gente voltava, tu as regavas. Durante dois anos pude recolher aquelas belíssimas flores para enfeitar a mesa. Se tu não fosses como és, eu não teria tido aquelas maravilhas na minha casa.
+-Reparaste que lindas flores há somente do teu lado do caminho? Eu sempre soube do teu defeito e portanto plantei sementes de flores na beira da estrada do teu lado. E todos os dias, enquanto a gente voltava, tu as regavas. Durante dois anos pude recolher aquelas belíssimas flores para enfeitar a mesa. Se tu não fosses como és, eu não teria tido aquelas maravilhas na minha casa.
 Cada um de nós tem o seu próprio defeito. Mas é o defeito que cada um de nós tem, que faz com que nossa convivência seja interessante e gratificante.
 É preciso aceitar cada um pelo que é...
 E descobrir o que há de bom nele.

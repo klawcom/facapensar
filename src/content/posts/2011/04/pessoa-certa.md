@@ -12,4 +12,4 @@ draft: false
 isAuthor: false
 ---
 
-"'Talvez Deus queira que nós conheçamos algumas pessoas erradas antes de encontrar a pessoa certa para que saibamos, ao encontra-la, agradecer por esta bênção.'" ([http://www.belasmensagens.com.br/frases-bonitas.php](http://www.belasmensagens.com.br/frases-bonitas.php))
+"'Talvez Deus queira que nós conheçamos algumas pessoas erradas antes de encontrar a pessoa certa para que saibamos, ao encontra-la, agradecer por esta bênção.'")

@@ -13,4 +13,4 @@ isAuthor: false
 ---
 
 A preguiça anda tão devagar, que a pobreza facilmente a alcança.
-\- Confúcio
+- Confúcio

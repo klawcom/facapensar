@@ -12,4 +12,4 @@ draft: false
 isAuthor: false
 ---
 
-*"As coisas mais belas são ditadas pela loucura e escritas pela razão" (André Gide )*
+"As coisas mais belas são ditadas pela loucura e escritas pela razão" (André Gide )

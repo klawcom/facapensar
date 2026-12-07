@@ -6,10 +6,10 @@ updatedDate: "2012-11-13T17:48:26.028Z"
 bloggerPath: "2012/11/o-pensamento-so-comeca-com-duvida.html"
 kind: "pensamento"
 tags: ["Reflexões & Vida"]
-excerpt: "O pensamento só começa com a dúvida. Gard , Roger"
+excerpt: "O pensamento só começa com a dúvida. Gard, Roger"
 readingTime: 1
 draft: false
 isAuthor: false
 ---
 
-O pensamento só começa com a dúvida. Gard , Roger
+O pensamento só começa com a dúvida. Gard, Roger

@@ -12,4 +12,4 @@ draft: false
 isAuthor: false
 ---
 
-*"Ver ao longe é um dom especial de certas pessoas, sobretudo daquelas que não é pelas realidades alheias que caminham." Almada Negreiros*
+"Ver ao longe é um dom especial de certas pessoas, sobretudo daquelas que não é pelas realidades alheias que caminham." Almada Negreiros

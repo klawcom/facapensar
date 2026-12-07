@@ -13,4 +13,4 @@ isAuthor: false
 ---
 
 "O sucesso é ir de fracasso em fracasso sem perder entusiasmo"
-\- Winston Churchill
+- Winston Churchill

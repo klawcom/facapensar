@@ -4,18 +4,16 @@ import { getPublishedPosts, getTagStats } from '../lib/posts';
 
 const posts = await getPublishedPosts();
 const tags = getTagStats(posts);
-const ensaiosCount = posts.filter((p) => p.data.kind === 'ensaio').length;
-const pensamentosCount = posts.filter((p) => p.data.kind === 'pensamento').length;
 ---
 
-<BaseLayout title="Sobre — Faça Pensar" activeNav="sobre" showSidebar={false}>
-  <article style="max-width: 740px; margin: 0 auto;">
-    <h1 style="font-size: 2.35rem; margin: 0 0 1rem;">Sobre o Faça Pensar</h1>
+<BaseLayout title="Sobre — Faça Pensar" activeNav="sobre">
+  <article style="max-width: 720px; margin: 0 auto;">
+    <h1 style="font-size: 2.2rem; font-weight: 700; margin: 0 0 1rem; letter-spacing: -0.03em;">Sobre o Faça Pensar</h1>
 
-    <div class="card" style="padding: 2rem; margin-bottom: 1.5rem;">
+    <div class="card" style="padding: 2rem;">
       <div class="prose">
         <p>
-          <strong>Faça Pensar</strong> nasceu em abril de 2011 com uma proposta simples e necessária: reunir ideias, pensamentos, citações, conhecimentos e sonhos que ajudem a formar pessoas mais críticas, ativas, prudentes, confiantes e responsáveis com a sociedade, o meio ambiente e a vida.
+          <strong>Faça Pensar</strong> reúne ideias, pensamentos, citações e perspectivas criadas e curadas por <strong>Claudinei Lima</strong> para estimular o senso crítico, a autonomia e a responsabilidade social e humana.
         </p>
 
         <blockquote>
@@ -23,23 +21,14 @@ const pensamentosCount = posts.filter((p) => p.data.kind === 'pensamento').lengt
           <br />— <strong>Claudinei Lima</strong>
         </blockquote>
 
-        <h2>Compartilhe Conhecimento</h2>
+        <h2>Conhecimento Livre</h2>
         <p>
-          Conhecimento livre é o conhecimento que pode ser adquirido, interpretado e aplicado livremente; ele pode ser reformulado de acordo com nossas necessidades e compartilhado com os outros em benefício da comunidade.
+          Conhecimento livre é o conhecimento que pode ser adquirido, interpretado e aplicado livremente, reformulado de acordo com nossas necessidades e compartilhado em benefício da comunidade.
         </p>
-
-        <h2>Sobre esta edição modernizada</h2>
-        <p>
-          Este protótipo local foi convertido diretamente do backup original do Blogger (2011–2018), limpando formatações HTML antigas, preservando os endereços originais das postagens e organizando o acervo em:
+        <p style="color: var(--text-muted); font-size: 0.94rem;">
+          Acervo completo com {posts.length} publicações organizadas em {tags.length} coleções temáticas.
         </p>
-        <ul>
-          <li><strong>{posts.length}</strong> publicações no total</li>
-          <li><strong>{ensaiosCount}</strong> ensaios, crônicas e mídias</li>
-          <li><strong>{pensamentosCount}</strong> pensamentos e citações</li>
-          <li><strong>{tags.length}</strong> temas indexados</li>
-        </ul>
       </div>
     </div>
   </article>
 </BaseLayout>
-

@@ -15,4 +15,4 @@ isAuthor: false
 Palavras são, na minha tão humilde opinião, nossa
 inesgotável fonte de magia. Capazes de ferir e de
 curar.
-\- Harry Potter.
+- Harry Potter.

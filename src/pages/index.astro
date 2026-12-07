@@ -4,111 +4,137 @@ import PostCard from '../components/PostCard.astro';
 import { BASE_URL, getPostUrl, getPublishedPosts, getTagStats, withBase } from '../lib/posts';
 
 const posts = await getPublishedPosts();
+const ensaios = posts.filter((p) => p.data.kind === 'ensaio');
 const pensamentos = posts.filter((p) => p.data.kind === 'pensamento');
 const tags = getTagStats(posts);
 
-const PAGE_SIZE = 18;
-const recentPosts = posts.slice(0, PAGE_SIZE);
-const totalPages = Math.ceil(posts.length / PAGE_SIZE);
-
+const featuredPosts = posts.slice(0, 9);
+const featuredEssay = ensaios[0];
 const spotlightPool = pensamentos.slice(0, 80).map((p) => ({
   title: p.data.title,
   excerpt: p.data.excerpt,
+  theme: p.data.tags[0] || 'Reflexões & Vida',
   url: getPostUrl(p),
 }));
 const initialSpotlight = spotlightPool[0];
 ---
 
 <BaseLayout activeNav="inicio">
-  <section slot="hero" class="neutral-hero">
-    <div style="margin-bottom: 0.9rem;">
-      <span class="tag-pill" style="font-size: 0.78rem; padding: 0.28rem 0.85rem;">
-        ✨ Acervo · {posts.length} frases e textos
-      </span>
-    </div>
-
-    <h1 class="hero-headline">
-      O que você quer refletir hoje?
-    </h1>
+  <!-- Minimal Apple Hero -->
+  <section slot="hero" class="apple-hero">
+    <h1 class="hero-headline">Clareza para pensar melhor.</h1>
     <p class="hero-sub">
-      Ideias, pensamentos, citações e sonhos por Claudinei Lima.
+      Ideias, reflexões e perspectivas curadas por Claudinei Lima.
     </p>
 
-    <!-- Barra de pesquisa central totalmente clean -->
     <form id="hero-search-form" class="clean-search-box" role="search">
       <input
         id="hero-search-input"
         class="clean-search-input"
         type="search"
-        placeholder="Pesquisar frases, temas ou autores..."
+        placeholder="Buscar ideias, temas ou autores..."
         autocomplete="off"
       />
-      <button type="submit" class="clean-search-submit">Pesquisar</button>
+      <button type="submit" class="clean-search-submit">Buscar</button>
     </form>
   </section>
 
-  <!-- Barra de Temas em Apple Liquid Glass Fosco -->
-  <div class="filter-dock">
-    <div class="dock-pills">
-      <a href={withBase('/')} class="dock-pill active">Todos ({posts.length})</a>
+  <!-- Smart Interactive Theme Dock (Apple Liquid Glass) -->
+  <div class="smart-dock" aria-label="Filtrar por tema">
+    <div class="dock-pills" id="theme-filter-pills">
+      <button type="button" class="dock-pill active" data-filter-theme="all">Todos</button>
       {tags.map((tag) => (
-        <a href={withBase(`/temas/${tag.slug}`)} class="dock-pill">
+        <button type="button" class="dock-pill" data-filter-theme={tag.name}>
           <span>{tag.icon}</span>
           <span>{tag.name}</span>
-        </a>
+        </button>
       ))}
     </div>
-    <button type="button" id="shuffle-quote-btn" class="icon-btn">
-      ↻ Frase aleatória
+    <button type="button" id="shuffle-quote-btn" class="icon-btn" style="flex-shrink: 0;">
+      ↻ Novo insight
     </button>
   </div>
 
-  <!-- Live Search Results Container -->
+  <!-- Live Filtered / Search Grid -->
   <section id="live-search-section" style="display: none; margin-bottom: 2.25rem;">
     <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; gap: 1rem; flex-wrap: wrap;">
-      <h2 id="live-search-heading" style="font-size: 1.25rem; font-weight: 700; margin: 0;">Resultados</h2>
-      <button type="button" id="clear-live-search" class="btn" style="padding: 0.38rem 0.9rem; font-size: 0.82rem;">
-        ✕ Limpar busca
-      </button>
+      <h2 id="live-search-heading" style="font-size: 1.2rem; font-weight: 700; margin: 0;">Seleção</h2>
+      <div style="display: flex; gap: 0.5rem;">
+        <a id="open-full-search-link" href={withBase('/busca')} class="btn" style="padding: 0.36rem 0.85rem; font-size: 0.8rem; display: none;">
+          Ver todos →
+        </a>
+        <button type="button" id="clear-live-search" class="btn" style="padding: 0.36rem 0.85rem; font-size: 0.8rem;">
+          ✕ Limpar
+        </button>
+      </div>
     </div>
-    <div id="live-search-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1rem;"></div>
+    <div id="live-search-grid" class="bento-grid"></div>
   </section>
 
-  <!-- Main Content -->
+  <!-- Interactive Bento Showcase -->
   <div id="home-main-content">
-    {initialSpotlight && (
-      <section class="card" style="margin-bottom: 1.5rem; border-color: var(--accent-border);">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.55rem; gap: 0.5rem;">
-          <span class="badge badge-ensaio">✨ Pensamento em destaque</span>
-        </div>
-        <p id="spotlight-text" style="font-size: 1.12rem; font-weight: 600; line-height: 1.58; margin: 0 0 0.8rem; color: var(--text);">
-          “{initialSpotlight.excerpt || initialSpotlight.title}”
-        </p>
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-          <button type="button" id="copy-spotlight-btn" class="copy-mini-btn" data-copy-quote={initialSpotlight.excerpt || initialSpotlight.title}>
-            📋 Copiar frase
-          </button>
-          <a id="spotlight-link" href={initialSpotlight.url} style="font-size: 0.84rem; font-weight: 700;">Abrir publicação →</a>
-        </div>
-      </section>
-    )}
+    <div class="bento-featured">
+      {initialSpotlight && (
+        <section
+          class="card"
+          style="display: flex; flex-direction: column; justify-content: space-between; border-color: var(--accent-border);"
+        >
+          <div>
+            <div class="card-eyebrow" id="spotlight-theme">✨ {initialSpotlight.theme}</div>
+            <p id="spotlight-text" style="font-size: clamp(1.12rem, 2vw, 1.32rem); font-weight: 600; line-height: 1.5; margin: 0 0 1.2rem; letter-spacing: -0.015em;">
+              “{initialSpotlight.excerpt || initialSpotlight.title}”
+            </p>
+          </div>
+          <div class="card-minimal-footer">
+            <button type="button" id="copy-spotlight-btn" class="copy-mini-btn" data-copy-quote={initialSpotlight.excerpt || initialSpotlight.title}>
+              📋 Copiar
+            </button>
+            <a id="spotlight-link" href={initialSpotlight.url} style="font-weight: 600;">Abrir →</a>
+          </div>
+        </section>
+      )}
 
-    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1rem;">
-      {recentPosts.map((post) => <PostCard post={post} />)}
+      {featuredEssay && (
+        <section
+          class="card"
+          style="display: flex; flex-direction: column; justify-content: space-between; cursor: pointer;"
+          data-quick-read
+          data-qr-title={featuredEssay.data.title}
+          data-qr-body={featuredEssay.data.excerpt}
+          data-qr-theme={featuredEssay.data.tags[0] || 'Artigo'}
+          data-qr-url={getPostUrl(featuredEssay)}
+        >
+          <div>
+            <div class="card-eyebrow">Artigo em destaque</div>
+            <h2 class="card-title" style="font-size: 1.22rem;">
+              <a href={getPostUrl(featuredEssay)}>{featuredEssay.data.title}</a>
+            </h2>
+            <p class="card-excerpt" style="margin-bottom: 1rem;">{featuredEssay.data.excerpt}</p>
+          </div>
+          <div class="card-minimal-footer">
+            <span style="color: var(--text-muted);">Leitura rápida</span>
+            <a href={getPostUrl(featuredEssay)} style="font-weight: 600;">Ler artigo →</a>
+          </div>
+        </section>
+      )}
     </div>
 
-    {totalPages > 1 && (
-      <div class="pagination">
-        <span style="color: var(--text-muted); font-size: 0.88rem;">Página 1 de {totalPages}</span>
-        <a href={withBase('/pagina/2')} class="btn btn-primary">Ver mais frases →</a>
-      </div>
-    )}
+    <!-- Curated Interactive Grid (9 clean cards) -->
+    <div class="bento-grid">
+      {featuredPosts.map((post) => <PostCard post={post} />)}
+    </div>
+
+    <div style="display: flex; justify-content: center; gap: 0.75rem; margin-top: 2rem; flex-wrap: wrap;">
+      <a href={withBase('/pensamentos')} class="btn btn-primary">Explorar todo o acervo →</a>
+      <a href={withBase('/temas')} class="btn">Ver coleções</a>
+    </div>
   </div>
 
   <script is:inline define:vars={{ spotlightPool, BASE_URL }}>
     (function () {
       const shuffleBtn = document.getElementById('shuffle-quote-btn');
       const textEl = document.getElementById('spotlight-text');
+      const themeEl = document.getElementById('spotlight-theme');
       const linkEl = document.getElementById('spotlight-link');
       const copySpotBtn = document.getElementById('copy-spotlight-btn');
       let idx = 0;
@@ -119,6 +145,7 @@ const initialSpotlight = spotlightPool[0];
         const item = spotlightPool[idx];
         const txt = item.excerpt || item.title;
         textEl.textContent = `“${txt}”`;
+        themeEl.textContent = `✨ ${item.theme}`;
         linkEl.setAttribute('href', item.url);
         copySpotBtn?.setAttribute('data-copy-quote', txt);
       });
@@ -130,6 +157,8 @@ const initialSpotlight = spotlightPool[0];
       const liveGrid = document.getElementById('live-search-grid');
       const mainContent = document.getElementById('home-main-content');
       const clearBtn = document.getElementById('clear-live-search');
+      const openFullLink = document.getElementById('open-full-search-link');
+      const filterPills = document.querySelectorAll('[data-filter-theme]');
       let indexCache = null;
 
       function esc(str) {
@@ -141,6 +170,37 @@ const initialSpotlight = spotlightPool[0];
         const res = await fetch(`${BASE_URL}/search-index.json`);
         indexCache = await res.json();
         return indexCache;
+      }
+
+      function renderCards(items) {
+        if (!items.length) {
+          liveGrid.innerHTML = '<div class="card"><p style="margin:0; color: var(--text-muted);">Nenhum resultado encontrado.</p></div>';
+          return;
+        }
+        liveGrid.innerHTML = items.slice(0, 24).map((m) => {
+          const textToCopy = m.excerpt || m.title;
+          const primaryTag = m.tags[0] || 'Ideia';
+          return `
+            <article
+              class="card"
+              style="display:flex; flex-direction:column; justify-content:space-between; cursor:pointer;"
+              data-quick-read
+              data-qr-title="${esc(m.title)}"
+              data-qr-body="${esc(textToCopy)}"
+              data-qr-theme="${esc(primaryTag)}"
+              data-qr-url="${esc(m.url)}"
+            >
+              <div>
+                <div class="card-eyebrow">${esc(primaryTag)}</div>
+                <p class="card-quote-body">“${esc(textToCopy)}”</p>
+              </div>
+              <div class="card-minimal-footer">
+                <button type="button" class="copy-mini-btn" data-copy-quote="${esc(textToCopy)}">📋 Copiar</button>
+                <a href="${esc(m.url)}" style="font-weight:600;">Abrir →</a>
+              </div>
+            </article>
+          `;
+        }).join('');
       }
 
       async function performSearch(raw) {
@@ -160,50 +220,47 @@ const initialSpotlight = spotlightPool[0];
         mainContent.style.display = 'none';
         liveSection.style.display = 'block';
         liveHeading.textContent = `${matches.length} resultado(s) para “${raw.trim()}”`;
-
-        if (!matches.length) {
-          liveGrid.innerHTML = '<div class="card"><p style="margin:0; color: var(--text-muted);">Nenhuma frase ou texto encontrado com esse termo.</p></div>';
-          return;
-        }
-
-        liveGrid.innerHTML = matches.map((m) => {
-          const textToCopy = m.excerpt || m.title;
-          return `
-            <article class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
-              <div>
-                <div class="card-meta">
-                  <span class="badge ${m.kind === 'ensaio' ? 'badge-ensaio' : 'badge-pensamento'}">${m.kind === 'ensaio' ? 'Texto' : 'Pensamento'}</span>
-                </div>
-                <p class="card-quote-body"><a href="${esc(m.url)}" style="color:inherit; text-decoration:none;">“${esc(textToCopy)}”</a></p>
-              </div>
-              <div class="card-footer">
-                <div class="tags-row">
-                  ${m.tags.slice(0, 2).map((t) => `<span class="tag-pill">${esc(t)}</span>`).join('')}
-                </div>
-                <div style="display:flex; align-items:center; gap:0.35rem;">
-                  <button type="button" class="copy-mini-btn" data-copy-quote="${esc(textToCopy)}">📋 Copiar</button>
-                  <a href="${esc(m.url)}" style="font-size:0.84rem; font-weight:700; padding:0.25rem 0.5rem;">Ler →</a>
-                </div>
-              </div>
-            </article>
-          `;
-        }).join('');
+        openFullLink.style.display = matches.length > 24 ? 'inline-flex' : 'none';
+        openFullLink.setAttribute('href', `${BASE_URL}/busca?q=${encodeURIComponent(raw.trim())}`);
+        renderCards(matches);
       }
+
+      filterPills.forEach((pill) => {
+        pill.addEventListener('click', async () => {
+          filterPills.forEach((p) => p.classList.remove('active'));
+          pill.classList.add('active');
+          const theme = pill.getAttribute('data-filter-theme');
+          if (theme === 'all') {
+            input.value = '';
+            liveSection.style.display = 'none';
+            mainContent.style.display = 'block';
+            return;
+          }
+          const data = await getIndex();
+          const matches = data.filter((item) => item.tags.includes(theme));
+          mainContent.style.display = 'none';
+          liveSection.style.display = 'block';
+          liveHeading.textContent = `${theme} · ${matches.length} itens`;
+          openFullLink.style.display = 'none';
+          renderCards(matches);
+        });
+      });
 
       form?.addEventListener('submit', (e) => {
         e.preventDefault();
-        performSearch(input.value);
+        const q = input.value.trim();
+        if (!q) return;
+        window.location.href = `${BASE_URL}/busca?q=${encodeURIComponent(q)}`;
       });
 
-      input?.addEventListener('input', () => {
-        performSearch(input.value);
-      });
+      input?.addEventListener('input', () => performSearch(input.value));
 
       clearBtn?.addEventListener('click', () => {
         input.value = '';
+        filterPills.forEach((p) => p.classList.remove('active'));
+        document.querySelector('[data-filter-theme="all"]')?.classList.add('active');
         liveSection.style.display = 'none';
         mainContent.style.display = 'block';
-        input.focus();
       });
     })();
   </script>

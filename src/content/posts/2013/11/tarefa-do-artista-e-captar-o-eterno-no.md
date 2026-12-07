@@ -12,4 +12,4 @@ draft: false
 isAuthor: false
 ---
 
-\- A tarefa do artista é captar o eterno no transitório e extrair o belo do feio, tirar ouro do pó. (Baudelaire)
+- A tarefa do artista é captar o eterno no transitório e extrair o belo do feio, tirar ouro do pó. (Baudelaire)

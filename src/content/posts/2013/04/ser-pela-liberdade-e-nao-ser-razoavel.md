@@ -15,4 +15,4 @@ isAuthor: false
 Ser pela liberdade é não ser razoável com aqueles que se aproveitam das necessidades dos outros.
 "Em vez de serdes só livres, esforçai-vos
 Por criar uma situação que a todos liberte".
-\-Berlolt Brecht
+-Berlolt Brecht

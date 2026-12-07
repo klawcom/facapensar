@@ -13,4 +13,4 @@ isAuthor: false
 ---
 
 [Mensagens e Pensamentos](http://www.portalbrasil.net/mensagens_e_pensamentos.htm): "'Ódio produz casamentos duradouros. O ódio não suporta a idéia de ver o outro voando livre, para longe...
-O ódio segura, para que o outro não seja feliz. O ódio gruda mais que amor. Porque o amor deixa o outro voar...' (Rubens Alves)"
+O ódio segura, para que o outro não seja feliz. O ódio gruda mais que amor. Porque o amor deixa o outro voar...' (Rubens Alves)

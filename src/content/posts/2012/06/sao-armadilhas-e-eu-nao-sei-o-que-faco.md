@@ -14,4 +14,4 @@ isAuthor: false
 
 São armadilhas e eu não sei o que faço
 Aqui de palhaço, seguindo os seus passos
-\- Garotos II - Leoni
+- Garotos II - Leoni

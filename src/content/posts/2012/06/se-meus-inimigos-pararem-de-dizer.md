@@ -13,4 +13,4 @@ isAuthor: false
 ---
 
 Se meus inimigos pararem de dizer mentiras a meu respeito, eu paro de dizer verdades a respeito deles.
-\- Adlai Stevenson
+- Adlai Stevenson

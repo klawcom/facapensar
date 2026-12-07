@@ -18,4 +18,4 @@ nossos amigos não é tanto a
 desconfiança que temos deles, como
 a que temos de nós.
 "Máximas"
-La Rochefoucauld , François
+La Rochefoucauld, François

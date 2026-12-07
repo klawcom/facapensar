@@ -20,4 +20,4 @@ recebidas, não emite sentenças, mas
 quem se veda o uso do «eu»,
 constitui-se forçosamente num
 oráculo.
-Nabuco , Joaquim
+Nabuco, Joaquim

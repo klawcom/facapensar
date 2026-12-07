@@ -12,4 +12,4 @@ draft: false
 isAuthor: false
 ---
 
-Por detrás da Alegria e do Riso, pode haver uma natureza vulgar, dura e insensível. Mas, por detrás do Sofrimento, há sempre Sofrimento. Ao contrário do Prazer , a Dor não tem máscara. Oscar Wilde
+Por detrás da Alegria e do Riso, pode haver uma natureza vulgar, dura e insensível. Mas, por detrás do Sofrimento, há sempre Sofrimento. Ao contrário do Prazer, a Dor não tem máscara. Oscar Wilde

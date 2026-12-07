@@ -13,4 +13,4 @@ isAuthor: false
 ---
 
 Estou cansado. Cansado de pessoas sendo ruins umas com as outras. Cansado de toda a dor que eu sinto e ouço no mundo todos os dias.
-\- À Espera de um Milagre
+- À Espera de um Milagre

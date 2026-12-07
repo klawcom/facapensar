@@ -6,7 +6,7 @@ updatedDate: "2012-04-21T01:00:29.822Z"
 bloggerPath: "2012/04/minha-solidao.html"
 kind: "pensamento"
 tags: ["Reflexões & Vida","Amor & Sentimentos"]
-excerpt: "\"Odeio quando certas pessoas roubam minha solidão, pra depois me deixar ainda mais só. #ClaudineiLima\""
+excerpt: "\"Odeio quando certas pessoas roubam minha solidão, pra depois me deixar ainda mais só. ClaudineiLima\""
 readingTime: 1
 draft: false
 isAuthor: true

@@ -13,4 +13,4 @@ isAuthor: false
 ---
 
 A vida se retrai ou se expande na proporção da nossa coragem.
-\- Anaís Nin
+- Anaís Nin

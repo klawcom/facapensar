@@ -17,4 +17,4 @@ a daquele a quem ainda não passou
 pela cabeça que também ele
 poderia um dia ser admirado
 "Para Além do Bem e do Mal"
-Nietzsche , Friedrich
+Nietzsche, Friedrich

@@ -13,4 +13,4 @@ isAuthor: true
 ---
 
 "O que seria da vida sem conceitos, sem preconceitos, sem princípios, sem sentimentos... Seríamos ainda mais babacas, todos com a mesma opinião, com a mesma identidade, cédulas marcadas. Tristes imbecis, sem conceitos, sem preconceitos, sem dúvidas, sem direitos. Meros zumbis. Mas tudo se resolve com respeito. Essa é a palavra. Respeito."
-\- Claudinei Gonçalves de Lima
+- Claudinei Gonçalves de Lima

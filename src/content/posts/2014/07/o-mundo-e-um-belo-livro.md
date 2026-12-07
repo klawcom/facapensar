@@ -13,4 +13,4 @@ isAuthor: false
 ---
 
 "O mundo é um belo livro, mas é pouco útil a quem não o sabe ler."
-\- Carlo Goldoni
+- Carlo Goldoni

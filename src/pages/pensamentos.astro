@@ -1,57 +1,59 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { BASE_URL, getPostUrl, getPublishedPosts, slugifyTag, withBase } from '../lib/posts';
+import { BASE_URL, getPostUrl, getPublishedPosts } from '../lib/posts';
 
 const posts = await getPublishedPosts();
 const pensamentos = posts.filter((p) => p.data.kind === 'pensamento');
 const initial = pensamentos.slice(0, 60);
 ---
 
-<BaseLayout title="Pensamentos e Citações — Faça Pensar" activeNav="pensamentos">
-  <header style="margin-bottom: 1.75rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem;">
+<BaseLayout title="Explorar — Faça Pensar" activeNav="pensamentos">
+  <header style="margin-bottom: 1.75rem; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem;">
     <div>
-      <span class="badge badge-pensamento" style="margin-bottom: 0.6rem;">{pensamentos.length} citações & pensamentos curtos</span>
-      <h1 style="font-size: 2.1rem; font-weight: 800; margin: 0 0 0.4rem;">Pensamentos & Citações</h1>
-      <p style="color: var(--text-muted); margin: 0; max-width: 60ch;">
-        Frases, provocações filosóficas e reflexões rápidas para ler e compartilhar.
+      <h1 style="font-size: 2.1rem; font-weight: 700; margin: 0 0 0.35rem; letter-spacing: -0.03em;">Explorar</h1>
+      <p style="color: var(--text-muted); margin: 0;">
+        Ideias rápidas e citações para ler e copiar.
       </p>
     </div>
     <input
       id="quick-filter"
       type="search"
-      placeholder="Filtrar citações por palavra..."
-      style="padding: 0.55rem 0.9rem; border-radius: 999px; border: 1px solid var(--border); background: var(--glass-bg-strong); color: var(--text); min-width: 250px; font-family: inherit;"
+      placeholder="Filtrar por palavra..."
+      style="padding: 0.55rem 1rem; border-radius: 999px; border: 1px solid var(--border); background: var(--glass-bg-strong); color: var(--text); min-width: 240px; font-family: inherit;"
     />
   </header>
 
-  <div id="quotes-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 1.1rem;">
-    {initial.map((post) => (
-      <article class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
-        <div>
-          <div class="card-meta">
-            <span class="badge badge-pensamento">Pensamento</span>
-            {post.data.tags[0] && (
-              <a href={withBase(`/temas/${slugifyTag(post.data.tags[0])}`)} class="tag-pill">{post.data.tags[0]}</a>
-            )}
+  <div id="quotes-grid" class="bento-grid">
+    {initial.map((post) => {
+      const quoteText = post.data.excerpt || post.data.title;
+      const primaryTag = post.data.tags[0] || 'Reflexões & Vida';
+      return (
+        <article
+          class="card"
+          style="display: flex; flex-direction: column; justify-content: space-between; cursor: pointer;"
+          data-quick-read
+          data-qr-title={post.data.title}
+          data-qr-body={quoteText}
+          data-qr-theme={primaryTag}
+          data-qr-url={getPostUrl(post)}
+        >
+          <div>
+            <div class="card-eyebrow">{primaryTag}</div>
+            <p class="card-quote-body">“{quoteText}”</p>
           </div>
-          <p class="card-quote-body">
-            <a href={getPostUrl(post)} style="color: inherit; text-decoration: none;">
-              “{post.data.excerpt || post.data.title}”
-            </a>
-          </p>
-        </div>
-        <div class="card-footer">
-          <button type="button" class="copy-mini-btn" data-copy-quote={post.data.excerpt || post.data.title}>
-            📋 Copiar
-          </button>
-          <a href={getPostUrl(post)} style="font-size: 0.84rem; font-weight: 700;">Abrir →</a>
-        </div>
-      </article>
-    ))}
+          <div class="card-minimal-footer">
+            <button type="button" class="copy-mini-btn" data-copy-quote={quoteText}>
+              📋 Copiar
+            </button>
+            <a href={getPostUrl(post)} style="font-weight: 600;">Abrir →</a>
+          </div>
+        </article>
+      );
+    })}
   </div>
 
   <div style="margin-top: 2rem; text-align: center;">
-    <button type="button" id="load-more-btn" class="btn btn-primary">Carregar todas as {pensamentos.length} citações</button>
+    <button type="button" id="load-more-btn" class="btn btn-primary">Carregar todas ({pensamentos.length})</button>
   </div>
 
   <script is:inline define:vars={{ BASE_URL }}>
@@ -76,18 +78,24 @@ const initial = pensamentos.slice(0, 60);
       function render(items) {
         grid.innerHTML = items.map((p) => {
           const quoteText = p.excerpt || p.title;
+          const primaryTag = p.tags[0] || 'Reflexões & Vida';
           return `
-            <article class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <article
+              class="card"
+              style="display: flex; flex-direction: column; justify-content: space-between; cursor: pointer;"
+              data-quick-read
+              data-qr-title="${esc(p.title)}"
+              data-qr-body="${esc(quoteText)}"
+              data-qr-theme="${esc(primaryTag)}"
+              data-qr-url="${esc(p.url)}"
+            >
               <div>
-                <div class="card-meta">
-                  <span class="badge badge-pensamento">Pensamento</span>
-                  ${p.tags[0] ? `<span class="tag-pill">${esc(p.tags[0])}</span>` : ''}
-                </div>
-                <p class="card-quote-body"><a href="${esc(p.url)}" style="color:inherit; text-decoration:none;">“${esc(quoteText)}”</a></p>
+                <div class="card-eyebrow">${esc(primaryTag)}</div>
+                <p class="card-quote-body">“${esc(quoteText)}”</p>
               </div>
-              <div class="card-footer">
+              <div class="card-minimal-footer">
                 <button type="button" class="copy-mini-btn" data-copy-quote="${esc(quoteText)}">📋 Copiar</button>
-                <a href="${esc(p.url)}" style="font-size: 0.84rem; font-weight: 700;">Abrir →</a>
+                <a href="${esc(p.url)}" style="font-weight: 600;">Abrir →</a>
               </div>
             </article>
           `;
