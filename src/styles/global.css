@@ -631,26 +631,163 @@ html.dark .card::after {
   color: var(--text-muted);
 }
 
-/* Spotlight & Quick-Read Apple Dialogs */
+/* Global central search strip on internal pages */
+.global-search-strip {
+  margin-bottom: 1.75rem;
+}
+
+/* Reaction & Share Bars */
+.card-actions-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.reactions-row {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+
+.react-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.22rem 0.48rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: var(--glass-subtle);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.react-btn:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--text);
+  transform: scale(1.06);
+}
+
+.react-btn.active {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-strong);
+}
+
+.react-count {
+  font-size: 0.72rem;
+  opacity: 0.85;
+}
+
+.card-right-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* Auth & Share Dialogs */
 dialog.search-dialog,
-dialog.quick-dialog {
-  width: min(640px, calc(100% - 2rem));
-  max-height: 82vh;
-  margin: 9vh auto auto;
+dialog.quick-dialog,
+dialog.auth-dialog {
+  width: min(460px, calc(100% - 2rem));
+  max-height: 88vh;
+  margin: 8vh auto auto;
   padding: 0;
   border: 1px solid var(--glass-border);
-  border-radius: 22px;
+  border-radius: 24px;
   background: var(--glass-bg-strong);
   backdrop-filter: blur(32px) saturate(200%);
   -webkit-backdrop-filter: blur(32px) saturate(200%);
   color: var(--text);
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.38);
+}
+
+dialog.quick-dialog {
+  width: min(620px, calc(100% - 2rem));
 }
 
 dialog.search-dialog::backdrop,
-dialog.quick-dialog::backdrop {
-  background: rgba(0, 0, 0, 0.45);
+dialog.quick-dialog::backdrop,
+dialog.auth-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.48);
   backdrop-filter: blur(8px);
+}
+
+.oauth-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 0.68rem 1rem;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--glass-bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.oauth-btn:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+}
+
+.auth-input {
+  width: 100%;
+  padding: 0.68rem 0.95rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--glass-subtle);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.auth-input:focus {
+  border-color: var(--accent);
+}
+
+.user-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.68rem 0.28rem 0.35rem;
+  border-radius: 999px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.user-avatar-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent-grad);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
 }
 
 /* Ultra-slim Minimal Footer */

@@ -1,17 +1,20 @@
 ---
 import '../styles/global.css';
+import { AUTH_CONFIG } from '../lib/authConfig';
 import { BASE_URL, withBase } from '../lib/posts';
 
 interface Props {
   title?: string;
   description?: string;
   activeNav?: 'inicio' | 'ensaios' | 'pensamentos' | 'temas' | 'arquivo' | 'sobre' | 'busca';
+  showGlobalSearch?: boolean;
 }
 
 const {
   title = 'Faça Pensar — Ideias, Reflexões & Perspectivas',
   description = 'Ideias, pensamentos, citações e perspectivas para pensar com clareza.',
   activeNav,
+  showGlobalSearch = true,
 } = Astro.props;
 ---
 
@@ -25,7 +28,6 @@ const {
     <link rel="icon" type="image/jpeg" href={withBase('/logo-fp.jpg?v=2')} />
     <link rel="shortcut icon" href={withBase('/logo-fp.jpg?v=2')} />
     <link rel="apple-touch-icon" href={withBase('/logo-fp.jpg?v=2')} />
-    <link rel="alternate" type="application/rss+xml" title="Faça Pensar RSS" href={withBase('/rss.xml')} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -58,9 +60,8 @@ const {
         </nav>
 
         <div class="top-actions">
-          <button type="button" id="open-search-btn" class="icon-btn" aria-label="Spotlight">
-            <span>🔍</span>
-            <span class="kbd">⌘K</span>
+          <button type="button" id="account-btn" class="icon-btn" aria-label="Entrar na conta">
+            Entrar
           </button>
           <button type="button" id="theme-toggle-btn" class="icon-btn" aria-label="Alternar tema" title="Alternar claro/escuro">
             <span id="theme-icon">🌙</span>
@@ -71,6 +72,21 @@ const {
 
     <main class="container main-content">
       <slot name="hero" />
+
+      {showGlobalSearch && (
+        <div class="global-search-strip">
+          <form class="clean-search-box global-search-form" role="search">
+            <input
+              class="clean-search-input global-search-input"
+              type="search"
+              placeholder="Buscar ideias, temas ou autores..."
+              autocomplete="off"
+            />
+            <button type="submit" class="clean-search-submit">Buscar</button>
+          </form>
+        </div>
+      )}
+
       <slot />
     </main>
 
@@ -80,61 +96,121 @@ const {
         <div class="slim-footer-links">
           <a href={withBase('/sobre')}>Sobre</a>
           <a href={withBase('/temas')}>Coleções</a>
-          <a href={withBase('/busca')}>Busca</a>
-          <a href={withBase('/rss.xml')}>RSS</a>
         </div>
       </div>
     </footer>
 
-    <!-- Apple Spotlight Smart Search -->
-    <dialog id="search-dialog" class="search-dialog">
-      <form id="modal-search-form" style="padding: 0.9rem 1.15rem; border-bottom: 1px solid var(--border); display: flex; gap: 0.65rem; align-items: center;">
-        <span>🔍</span>
-        <input
-          id="modal-search-input"
-          type="search"
-          placeholder="Buscar ideias, temas ou autores..."
-          autocomplete="off"
-          style="flex: 1; border: 0; outline: none; background: transparent; color: var(--text); font-size: 1rem; font-family: inherit;"
-        />
-        <button type="submit" class="btn btn-primary" style="padding: 0.34rem 0.85rem; font-size: 0.8rem;">Buscar</button>
-        <button type="button" id="close-search-btn" class="icon-btn" style="padding: 0.25rem 0.6rem;">Esc</button>
-      </form>
-      <div id="modal-search-results" style="padding: 0.75rem 1.15rem 1.15rem; max-height: 60vh; overflow-y: auto;">
-        <div style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 0.5rem;">
-          Atalhos inteligentes
-        </div>
-        <div style="display: grid; gap: 0.35rem;">
-          <a href={withBase('/temas')} class="dock-pill" style="justify-content: space-between; border-radius: 12px;">
-            <span>✨ Explorar Coleções</span><span style="opacity:0.6;">→</span>
-          </a>
-          <a href={withBase('/ensaios')} class="dock-pill" style="justify-content: space-between; border-radius: 12px;">
-            <span>📝 Artigos e Reflexões</span><span style="opacity:0.6;">→</span>
-          </a>
-          <a href={withBase('/pensamentos')} class="dock-pill" style="justify-content: space-between; border-radius: 12px;">
-            <span>💬 Acervo de Frases</span><span style="opacity:0.6;">→</span>
-          </a>
-        </div>
-      </div>
-    </dialog>
-
     <!-- Quick-Read Liquid Glass Sheet -->
     <dialog id="quick-read-dialog" class="quick-dialog">
-      <div style="padding: 1.1rem 1.35rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;">
+      <div style="padding: 1.05rem 1.35rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;">
         <span id="qr-theme" class="badge badge-ensaio">Insight</span>
         <button type="button" id="qr-close-btn" class="icon-btn">✕</button>
       </div>
-      <div style="padding: 1.5rem 1.45rem;">
-        <h3 id="qr-title" style="font-size: 1.25rem; font-weight: 700; margin: 0 0 0.75rem; letter-spacing: -0.02em;"></h3>
-        <p id="qr-body" style="font-size: 1.06rem; line-height: 1.7; margin: 0 0 1.4rem; color: var(--text);"></p>
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.6rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+      <div style="padding: 1.45rem;">
+        <h3 id="qr-title" style="font-size: 1.2rem; font-weight: 700; margin: 0 0 0.7rem; letter-spacing: -0.02em;"></h3>
+        <p id="qr-body" style="font-size: 1.04rem; line-height: 1.68; margin: 0 0 1.25rem; color: var(--text);"></p>
+
+        <div class="card-actions-bar" style="margin-bottom: 1rem;">
+          <div class="reactions-row" id="qr-reactions-row">
+            <button type="button" class="react-btn" data-react-post="" data-react-emoji="love" title="Amei">❤️ <span class="react-count"></span></button>
+            <button type="button" class="react-btn" data-react-post="" data-react-emoji="think" title="Fez pensar">💡 <span class="react-count"></span></button>
+            <button type="button" class="react-btn" data-react-post="" data-react-emoji="fire" title="Inspirador">🔥 <span class="react-count"></span></button>
+            <button type="button" class="react-btn" data-react-post="" data-react-emoji="clap" title="Concordo">👏 <span class="react-count"></span></button>
+          </div>
+          <button type="button" id="qr-share-btn" class="copy-mini-btn" data-share-trigger data-share-title="" data-share-text="" data-share-url="">
+            ↗ Compartilhar
+          </button>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.6rem;">
           <button type="button" id="qr-copy-btn" class="btn" style="font-size: 0.82rem; padding: 0.42rem 0.9rem;">📋 Copiar</button>
-          <a id="qr-open-link" href={withBase('/')} class="btn btn-primary" style="font-size: 0.82rem; padding: 0.42rem 1rem;">Abrir página completa →</a>
+          <a id="qr-open-link" href={withBase('/')} class="btn btn-primary" style="font-size: 0.82rem; padding: 0.42rem 1rem;">Abrir página →</a>
         </div>
       </div>
     </dialog>
 
-    <script is:inline define:vars={{ BASE_URL }}>
+    <!-- Login / Cadastro Rápido Modal -->
+    <dialog id="auth-dialog" class="auth-dialog">
+      <div style="padding: 1.15rem 1.35rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <strong style="font-size: 1.05rem;">Acesse sua conta</strong>
+          <div id="auth-subtitle" style="font-size: 0.78rem; color: var(--text-muted);">Entre para curtir e compartilhar</div>
+        </div>
+        <button type="button" id="auth-close-btn" class="icon-btn">✕</button>
+      </div>
+
+      <div id="auth-logged-out-view" style="padding: 1.35rem; display: grid; gap: 0.75rem;">
+        <div style="display: grid; gap: 0.5rem;">
+          <button type="button" class="oauth-btn" data-oauth-provider="google">
+            <span>🔵</span><span>Continuar com Google</span>
+          </button>
+          <button type="button" class="oauth-btn" data-oauth-provider="azure">
+            <span>🪟</span><span>Continuar com Microsoft</span>
+          </button>
+          <button type="button" class="oauth-btn" data-oauth-provider="apple">
+            <span></span><span>Continuar com Apple</span>
+          </button>
+        </div>
+
+        <p id="oauth-notice" style="display: none; margin: 0; padding: 0.65rem 0.85rem; border-radius: 12px; background: var(--accent-soft); border: 1px solid var(--accent-border); font-size: 0.8rem; color: var(--text);"></p>
+
+        <div style="display: flex; align-items: center; gap: 0.75rem; color: var(--text-muted); font-size: 0.76rem; margin: 0.25rem 0;">
+          <span style="flex: 1; height: 1px; background: var(--border);"></span>
+          <span>ou conta rápida por e-mail</span>
+          <span style="flex: 1; height: 1px; background: var(--border);"></span>
+        </div>
+
+        <form id="quick-email-auth-form" style="display: grid; gap: 0.6rem;">
+          <input id="auth-name-input" class="auth-input" type="text" placeholder="Seu nome" required minlength="2" />
+          <input id="auth-email-input" class="auth-input" type="email" placeholder="seu@email.com" required />
+          <button type="submit" class="btn btn-primary" style="justify-content: center; padding: 0.65rem 1rem;">
+            Entrar / Criar conta rápida
+          </button>
+        </form>
+      </div>
+
+      <div id="auth-logged-in-view" style="display: none; padding: 1.35rem;">
+        <div style="display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1.25rem;">
+          <span id="auth-profile-avatar" class="user-avatar-dot" style="width: 42px; height: 42px; font-size: 1rem;">C</span>
+          <div>
+            <div id="auth-profile-name" style="font-weight: 700; font-size: 1rem;"></div>
+            <div id="auth-profile-email" style="font-size: 0.82rem; color: var(--text-muted);"></div>
+          </div>
+        </div>
+        <button type="button" id="auth-logout-btn" class="btn" style="width: 100%; justify-content: center;">
+          Sair da conta
+        </button>
+      </div>
+    </dialog>
+
+    <!-- Share Liquid Glass Modal -->
+    <dialog id="share-dialog" class="auth-dialog">
+      <div style="padding: 1.1rem 1.35rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+        <strong style="font-size: 1rem;">Compartilhar publicação</strong>
+        <button type="button" id="share-close-btn" class="icon-btn">✕</button>
+      </div>
+      <div style="padding: 1.35rem; display: grid; gap: 0.7rem;">
+        <p id="share-preview-text" style="margin: 0 0 0.35rem; font-size: 0.9rem; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;"></p>
+
+        <a id="share-wa" href="#" target="_blank" rel="noopener noreferrer" class="oauth-btn" style="text-decoration: none;">
+          <span>💬</span><span>WhatsApp</span>
+        </a>
+        <a id="share-x" href="#" target="_blank" rel="noopener noreferrer" class="oauth-btn" style="text-decoration: none;">
+          <span>𝕏</span><span>Compartilhar no X</span>
+        </a>
+        <a id="share-li" href="#" target="_blank" rel="noopener noreferrer" class="oauth-btn" style="text-decoration: none;">
+          <span>💼</span><span>LinkedIn</span>
+        </a>
+        <button type="button" id="share-native-btn" class="oauth-btn" style="display: none;">
+          <span>📱</span><span>Mais opções do dispositivo</span>
+        </button>
+        <button type="button" id="share-copy-link-btn" class="btn btn-primary" style="justify-content: center;">
+          🔗 Copiar link
+        </button>
+      </div>
+    </dialog>
+
+    <script is:inline define:vars={{ BASE_URL, AUTH_CONFIG }}>
       (function () {
         // Theme toggle
         const toggleBtn = document.getElementById('theme-toggle-btn');
@@ -151,7 +227,17 @@ const {
           syncIcon();
         });
 
-        // Apple Liquid Glass pointer specular sheen
+        // Global Search Bar on all internal pages
+        document.querySelectorAll('.global-search-form').forEach((form) => {
+          form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const q = form.querySelector('.global-search-input')?.value?.trim() || '';
+            if (!q) return;
+            window.location.href = `${BASE_URL}/busca?q=${encodeURIComponent(q)}`;
+          });
+        });
+
+        // Specular sheen tracking
         document.addEventListener('pointermove', function (e) {
           const card = e.target.closest('.card, .glass-interactive');
           if (!card) return;
@@ -160,7 +246,7 @@ const {
           card.style.setProperty('--my', `${e.clientY - rect.top}px`);
         });
 
-        // Global copy-quote handler
+        // Global copy text handler
         document.addEventListener('click', async function (e) {
           const btn = e.target.closest('[data-copy-quote]');
           if (!btn) return;
@@ -174,6 +260,241 @@ const {
           } catch (_) {}
         });
 
+        // ========== AUTH + REACTIONS + SHARE ==========
+        const USER_KEY = 'fp-user-v1';
+        const REACTIONS_KEY = 'fp-reactions-v1';
+        let pendingAction = null;
+
+        function getUser() {
+          try {
+            return JSON.parse(localStorage.getItem(USER_KEY) || 'null');
+          } catch {
+            return null;
+          }
+        }
+
+        function setUser(user) {
+          if (user) localStorage.setItem(USER_KEY, JSON.stringify(user));
+          else localStorage.removeItem(USER_KEY);
+          syncAccountUI();
+          syncAllReactionsUI();
+        }
+
+        function getReactionsStore() {
+          try {
+            return JSON.parse(localStorage.getItem(REACTIONS_KEY) || '{}');
+          } catch {
+            return {};
+          }
+        }
+
+        function saveReactionsStore(store) {
+          localStorage.setItem(REACTIONS_KEY, JSON.stringify(store));
+        }
+
+        const accountBtn = document.getElementById('account-btn');
+        const authDialog = document.getElementById('auth-dialog');
+        const authCloseBtn = document.getElementById('auth-close-btn');
+        const authLoggedOut = document.getElementById('auth-logged-out-view');
+        const authLoggedIn = document.getElementById('auth-logged-in-view');
+        const authSubtitle = document.getElementById('auth-subtitle');
+        const oauthNotice = document.getElementById('oauth-notice');
+        const authForm = document.getElementById('quick-email-auth-form');
+        const authLogoutBtn = document.getElementById('auth-logout-btn');
+
+        function syncAccountUI() {
+          const user = getUser();
+          if (!accountBtn) return;
+          if (user) {
+            const initial = (user.name || user.email || 'U').trim().charAt(0).toUpperCase();
+            accountBtn.className = 'user-pill';
+            accountBtn.innerHTML = `<span class="user-avatar-dot">${initial}</span><span>${user.name.split(' ')[0]}</span>`;
+            if (authLoggedOut && authLoggedIn) {
+              authLoggedOut.style.display = 'none';
+              authLoggedIn.style.display = 'block';
+              document.getElementById('auth-profile-avatar').textContent = initial;
+              document.getElementById('auth-profile-name').textContent = user.name;
+              document.getElementById('auth-profile-email').textContent = user.email;
+              authSubtitle.textContent = 'Conta conectada';
+            }
+          } else {
+            accountBtn.className = 'icon-btn';
+            accountBtn.textContent = 'Entrar';
+            if (authLoggedOut && authLoggedIn) {
+              authLoggedOut.style.display = 'grid';
+              authLoggedIn.style.display = 'none';
+              authSubtitle.textContent = 'Entre para curtir e compartilhar';
+            }
+          }
+        }
+
+        function openAuthModal(reason) {
+          if (!authDialog) return;
+          if (oauthNotice) oauthNotice.style.display = 'none';
+          if (reason && authSubtitle) authSubtitle.textContent = reason;
+          syncAccountUI();
+          authDialog.showModal();
+        }
+
+        accountBtn?.addEventListener('click', () => {
+          pendingAction = null;
+          openAuthModal();
+        });
+        authCloseBtn?.addEventListener('click', () => {
+          pendingAction = null;
+          authDialog?.close();
+        });
+        authDialog?.addEventListener('click', (e) => {
+          if (e.target === authDialog) {
+            pendingAction = null;
+            authDialog.close();
+          }
+        });
+
+        // OAuth provider buttons (Google / Microsoft / Apple)
+        document.querySelectorAll('[data-oauth-provider]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const provider = btn.getAttribute('data-oauth-provider');
+            if (AUTH_CONFIG?.supabaseUrl && AUTH_CONFIG?.supabaseAnonKey) {
+              const redirectTo = encodeURIComponent(window.location.href);
+              window.location.href = `${AUTH_CONFIG.supabaseUrl}/auth/v1/authorize?provider=${provider}&redirect_to=${redirectTo}`;
+              return;
+            }
+            if (oauthNotice) {
+              const names = { google: 'Google', azure: 'Microsoft', apple: 'Apple' };
+              oauthNotice.innerHTML = `Login social com <strong>${names[provider] || provider}</strong> requer configuração de OAuth (chaves em <code>authConfig.ts</code>). Enquanto isso, crie sua <strong>conta rápida por e-mail</strong> logo abaixo em 5 segundos.`;
+              oauthNotice.style.display = 'block';
+            }
+          });
+        });
+
+        // Quick basic account creation / sign-in
+        authForm?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('auth-name-input')?.value?.trim();
+          const email = document.getElementById('auth-email-input')?.value?.trim().toLowerCase();
+          if (!name || !email) return;
+          setUser({ name, email, provider: 'email', createdAt: new Date().toISOString() });
+          authDialog?.close();
+          if (pendingAction) {
+            const act = pendingAction;
+            pendingAction = null;
+            if (act.type === 'react') toggleReaction(act.postId, act.emoji);
+            if (act.type === 'share') openShareModal(act.title, act.text, act.url);
+          }
+        });
+
+        authLogoutBtn?.addEventListener('click', () => {
+          setUser(null);
+          authDialog?.close();
+        });
+
+        // Emoji reactions logic
+        function toggleReaction(postId, emoji) {
+          const user = getUser();
+          if (!user) {
+            pendingAction = { type: 'react', postId, emoji };
+            openAuthModal('Entre com sua conta para reagir às mensagens');
+            return;
+          }
+          const store = getReactionsStore();
+          const postEntry = store[postId] || {};
+          const usersList = Array.isArray(postEntry[emoji]) ? postEntry[emoji] : [];
+          const idx = usersList.indexOf(user.email);
+          if (idx >= 0) usersList.splice(idx, 1);
+          else usersList.push(user.email);
+          postEntry[emoji] = usersList;
+          store[postId] = postEntry;
+          saveReactionsStore(store);
+          syncAllReactionsUI();
+        }
+
+        function syncAllReactionsUI() {
+          const user = getUser();
+          const store = getReactionsStore();
+          document.querySelectorAll('[data-react-post]').forEach((btn) => {
+            const postId = btn.getAttribute('data-react-post');
+            const emoji = btn.getAttribute('data-react-emoji');
+            if (!postId || !emoji) return;
+            const list = store[postId]?.[emoji] || [];
+            const countEl = btn.querySelector('.react-count');
+            if (countEl) countEl.textContent = list.length > 0 ? String(list.length) : '';
+            const isActive = user && list.includes(user.email);
+            btn.classList.toggle('active', Boolean(isActive));
+          });
+        }
+        window.fpSyncReactions = syncAllReactionsUI;
+
+        document.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-react-post]');
+          if (!btn) return;
+          e.stopPropagation();
+          const postId = btn.getAttribute('data-react-post');
+          const emoji = btn.getAttribute('data-react-emoji');
+          if (postId && emoji) toggleReaction(postId, emoji);
+        });
+
+        // Share modal logic
+        const shareDialog = document.getElementById('share-dialog');
+        const shareCloseBtn = document.getElementById('share-close-btn');
+        const sharePreviewText = document.getElementById('share-preview-text');
+        const shareWa = document.getElementById('share-wa');
+        const shareX = document.getElementById('share-x');
+        const shareLi = document.getElementById('share-li');
+        const shareNativeBtn = document.getElementById('share-native-btn');
+        const shareCopyLinkBtn = document.getElementById('share-copy-link-btn');
+        let currentShareData = null;
+
+        function openShareModal(title, text, relUrl) {
+          const user = getUser();
+          if (!user) {
+            pendingAction = { type: 'share', title, text, url: relUrl };
+            openAuthModal('Entre com sua conta para compartilhar publicações');
+            return;
+          }
+          const fullUrl = new URL(relUrl || window.location.pathname, window.location.origin).href;
+          const shareMsg = `“${text || title}” — Faça Pensar`;
+          currentShareData = { title: title || 'Faça Pensar', text: shareMsg, url: fullUrl };
+
+          if (sharePreviewText) sharePreviewText.textContent = shareMsg;
+          shareWa?.setAttribute('href', `https://wa.me/?text=${encodeURIComponent(`${shareMsg} ${fullUrl}`)}`);
+          shareX?.setAttribute('href', `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareMsg)}&url=${encodeURIComponent(fullUrl)}`);
+          shareLi?.setAttribute('href', `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(fullUrl)}`);
+          if (shareNativeBtn) shareNativeBtn.style.display = navigator.share ? 'flex' : 'none';
+          shareDialog?.showModal();
+        }
+
+        document.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-share-trigger]');
+          if (!btn) return;
+          e.stopPropagation();
+          openShareModal(
+            btn.getAttribute('data-share-title') || '',
+            btn.getAttribute('data-share-text') || '',
+            btn.getAttribute('data-share-url') || window.location.pathname
+          );
+        });
+
+        shareNativeBtn?.addEventListener('click', async () => {
+          if (currentShareData && navigator.share) {
+            try { await navigator.share(currentShareData); } catch (_) {}
+          }
+        });
+
+        shareCopyLinkBtn?.addEventListener('click', async () => {
+          if (!currentShareData) return;
+          try {
+            await navigator.clipboard.writeText(currentShareData.url);
+            shareCopyLinkBtn.textContent = '✓ Link copiado';
+            setTimeout(() => (shareCopyLinkBtn.textContent = '🔗 Copiar link'), 1600);
+          } catch (_) {}
+        });
+
+        shareCloseBtn?.addEventListener('click', () => shareDialog?.close());
+        shareDialog?.addEventListener('click', (e) => {
+          if (e.target === shareDialog) shareDialog.close();
+        });
+
         // Quick-Read Liquid Glass Sheet
         const qrDialog = document.getElementById('quick-read-dialog');
         const qrTheme = document.getElementById('qr-theme');
@@ -182,6 +503,7 @@ const {
         const qrCopyBtn = document.getElementById('qr-copy-btn');
         const qrOpenLink = document.getElementById('qr-open-link');
         const qrCloseBtn = document.getElementById('qr-close-btn');
+        const qrShareBtn = document.getElementById('qr-share-btn');
 
         document.addEventListener('click', function (e) {
           const trigger = e.target.closest('[data-quick-read]');
@@ -196,6 +518,13 @@ const {
           qrBody.textContent = body;
           qrCopyBtn.setAttribute('data-copy-quote', body);
           qrOpenLink.setAttribute('href', url);
+          qrShareBtn?.setAttribute('data-share-title', title);
+          qrShareBtn?.setAttribute('data-share-text', body);
+          qrShareBtn?.setAttribute('data-share-url', url);
+          document.querySelectorAll('#qr-reactions-row [data-react-post]').forEach((rb) => {
+            rb.setAttribute('data-react-post', url);
+          });
+          syncAllReactionsUI();
           qrDialog.showModal();
         });
         qrCloseBtn?.addEventListener('click', () => qrDialog?.close());
@@ -203,90 +532,8 @@ const {
           if (e.target === qrDialog) qrDialog.close();
         });
 
-        // Spotlight Search Dialog
-        const dialog = document.getElementById('search-dialog');
-        const form = document.getElementById('modal-search-form');
-        const openBtn = document.getElementById('open-search-btn');
-        const closeBtn = document.getElementById('close-search-btn');
-        const input = document.getElementById('modal-search-input');
-        const resultsEl = document.getElementById('modal-search-results');
-        const defaultResultsHtml = resultsEl?.innerHTML || '';
-        let indexCache = null;
-
-        function esc(str) {
-          return String(str).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-        }
-
-        async function loadIndex() {
-          if (indexCache) return indexCache;
-          const res = await fetch(`${BASE_URL}/search-index.json`);
-          indexCache = await res.json();
-          return indexCache;
-        }
-
-        function openSearch() {
-          if (!dialog) return;
-          dialog.showModal();
-          input?.focus();
-          loadIndex().catch(() => {});
-        }
-
-        openBtn?.addEventListener('click', openSearch);
-        closeBtn?.addEventListener('click', () => dialog?.close());
-        dialog?.addEventListener('click', (e) => {
-          if (e.target === dialog) dialog.close();
-        });
-
-        form?.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const q = input?.value?.trim() || '';
-          if (!q) return;
-          dialog?.close();
-          window.location.href = `${BASE_URL}/busca?q=${encodeURIComponent(q)}`;
-        });
-
-        document.addEventListener('keydown', (e) => {
-          const isShortcut =
-            ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') ||
-            (e.key === '/' && !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName || ''));
-          if (isShortcut) {
-            e.preventDefault();
-            openSearch();
-          }
-        });
-
-        input?.addEventListener('input', async () => {
-          const q = input.value.trim().toLowerCase();
-          if (q.length < 2) {
-            resultsEl.innerHTML = defaultResultsHtml;
-            return;
-          }
-          const data = await loadIndex();
-          const matches = data.filter((item) =>
-            item.title.toLowerCase().includes(q) ||
-            item.excerpt.toLowerCase().includes(q) ||
-            item.tags.some((t) => t.toLowerCase().includes(q))
-          );
-
-          if (!matches.length) {
-            resultsEl.innerHTML = '<p style="color: var(--text-muted); font-size: 0.9rem; margin: 0.5rem 0;">Nenhum resultado encontrado.</p>';
-            return;
-          }
-
-          const viewAllHref = `${BASE_URL}/busca?q=${encodeURIComponent(input.value.trim())}`;
-          resultsEl.innerHTML = `
-            <div style="display:flex; justify-content:space-between; align-items:center; padding: 0.25rem 0 0.65rem; border-bottom: 1px solid var(--border); font-size: 0.82rem;">
-              <span style="color: var(--text-muted);">${matches.length} encontrado(s)</span>
-              <a href="${viewAllHref}" style="font-weight: 700;">Ver todos (Enter) →</a>
-            </div>
-          ` + matches.slice(0, 14).map((m) => `
-            <a href="${esc(m.url)}" style="display: block; padding: 0.65rem 0.5rem; border-bottom: 1px solid var(--border); color: inherit; text-decoration: none;">
-              <div style="font-size: 0.72rem; font-weight: 600; color: var(--accent-strong);">${esc(m.tags[0] || 'Ideia')}</div>
-              <div style="font-size: 0.95rem; font-weight: 600; margin: 0.1rem 0;">${esc(m.title)}</div>
-              <div style="font-size: 0.82rem; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${esc(m.excerpt)}</div>
-            </a>
-          `).join('');
-        });
+        syncAccountUI();
+        syncAllReactionsUI();
       })();
     </script>
   </body>

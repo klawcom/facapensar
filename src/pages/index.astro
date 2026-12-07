@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
+import ReactionShareBar from '../components/ReactionShareBar.astro';
 import { BASE_URL, getPostUrl, getPublishedPosts, getTagStats, withBase } from '../lib/posts';
 
 const posts = await getPublishedPosts();
@@ -19,7 +20,7 @@ const spotlightPool = pensamentos.slice(0, 80).map((p) => ({
 const initialSpotlight = spotlightPool[0];
 ---
 
-<BaseLayout activeNav="inicio">
+<BaseLayout activeNav="inicio" showGlobalSearch={false}>
   <!-- Minimal Apple Hero -->
   <section slot="hero" class="apple-hero">
     <h1 class="hero-headline">Clareza para pensar melhor.</h1>
@@ -85,11 +86,13 @@ const initialSpotlight = spotlightPool[0];
               “{initialSpotlight.excerpt || initialSpotlight.title}”
             </p>
           </div>
-          <div class="card-minimal-footer">
-            <button type="button" id="copy-spotlight-btn" class="copy-mini-btn" data-copy-quote={initialSpotlight.excerpt || initialSpotlight.title}>
-              📋 Copiar
-            </button>
-            <a id="spotlight-link" href={initialSpotlight.url} style="font-weight: 600;">Abrir →</a>
+          <div id="spotlight-actions-wrap">
+            <ReactionShareBar
+              postId={initialSpotlight.url}
+              title={initialSpotlight.title}
+              text={initialSpotlight.excerpt || initialSpotlight.title}
+              url={initialSpotlight.url}
+            />
           </div>
         </section>
       )}
@@ -111,10 +114,13 @@ const initialSpotlight = spotlightPool[0];
             </h2>
             <p class="card-excerpt" style="margin-bottom: 1rem;">{featuredEssay.data.excerpt}</p>
           </div>
-          <div class="card-minimal-footer">
-            <span style="color: var(--text-muted);">Leitura rápida</span>
-            <a href={getPostUrl(featuredEssay)} style="font-weight: 600;">Ler artigo →</a>
-          </div>
+          <ReactionShareBar
+            postId={getPostUrl(featuredEssay)}
+            title={featuredEssay.data.title}
+            text={featuredEssay.data.excerpt}
+            url={getPostUrl(featuredEssay)}
+            openLabel="Ler artigo →"
+          />
         </section>
       )}
     </div>
@@ -135,8 +141,7 @@ const initialSpotlight = spotlightPool[0];
       const shuffleBtn = document.getElementById('shuffle-quote-btn');
       const textEl = document.getElementById('spotlight-text');
       const themeEl = document.getElementById('spotlight-theme');
-      const linkEl = document.getElementById('spotlight-link');
-      const copySpotBtn = document.getElementById('copy-spotlight-btn');
+      const spotWrap = document.getElementById('spotlight-actions-wrap');
       let idx = 0;
 
       shuffleBtn?.addEventListener('click', () => {
@@ -146,8 +151,18 @@ const initialSpotlight = spotlightPool[0];
         const txt = item.excerpt || item.title;
         textEl.textContent = `“${txt}”`;
         themeEl.textContent = `✨ ${item.theme}`;
-        linkEl.setAttribute('href', item.url);
-        copySpotBtn?.setAttribute('data-copy-quote', txt);
+        if (spotWrap) {
+          spotWrap.querySelectorAll('[data-react-post]').forEach((rb) => rb.setAttribute('data-react-post', item.url));
+          const sh = spotWrap.querySelector('[data-share-trigger]');
+          if (sh) {
+            sh.setAttribute('data-share-title', item.title);
+            sh.setAttribute('data-share-text', txt);
+            sh.setAttribute('data-share-url', item.url);
+          }
+          const openA = spotWrap.querySelector('a');
+          if (openA) openA.setAttribute('href', item.url);
+          window.fpSyncReactions?.();
+        }
       });
 
       const form = document.getElementById('hero-search-form');
@@ -194,13 +209,22 @@ const initialSpotlight = spotlightPool[0];
                 <div class="card-eyebrow">${esc(primaryTag)}</div>
                 <p class="card-quote-body">“${esc(textToCopy)}”</p>
               </div>
-              <div class="card-minimal-footer">
-                <button type="button" class="copy-mini-btn" data-copy-quote="${esc(textToCopy)}">📋 Copiar</button>
-                <a href="${esc(m.url)}" style="font-weight:600;">Abrir →</a>
+              <div class="card-actions-bar">
+                <div class="reactions-row">
+                  <button type="button" class="react-btn" data-react-post="${esc(m.url)}" data-react-emoji="love" title="Amei">❤️ <span class="react-count"></span></button>
+                  <button type="button" class="react-btn" data-react-post="${esc(m.url)}" data-react-emoji="think" title="Fez pensar">💡 <span class="react-count"></span></button>
+                  <button type="button" class="react-btn" data-react-post="${esc(m.url)}" data-react-emoji="fire" title="Inspirador">🔥 <span class="react-count"></span></button>
+                  <button type="button" class="react-btn" data-react-post="${esc(m.url)}" data-react-emoji="clap" title="Concordo">👏 <span class="react-count"></span></button>
+                </div>
+                <div class="card-right-actions">
+                  <button type="button" class="copy-mini-btn" data-share-trigger data-share-title="${esc(m.title)}" data-share-text="${esc(textToCopy)}" data-share-url="${esc(m.url)}">↗ Compartilhar</button>
+                  <a href="${esc(m.url)}" style="font-weight:600; font-size:0.8rem;">Abrir →</a>
+                </div>
               </div>
             </article>
           `;
         }).join('');
+        window.fpSyncReactions?.();
       }
 
       async function performSearch(raw) {

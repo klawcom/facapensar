@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ReactionShareBar from '../components/ReactionShareBar.astro';
 import { BASE_URL, getPostUrl, getPublishedPosts } from '../lib/posts';
 
 const posts = await getPublishedPosts();
@@ -8,11 +9,11 @@ const initial = pensamentos.slice(0, 60);
 ---
 
 <BaseLayout title="Explorar — Faça Pensar" activeNav="pensamentos">
-  <header style="margin-bottom: 1.75rem; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem;">
+  <header style="margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem;">
     <div>
       <h1 style="font-size: 2.1rem; font-weight: 700; margin: 0 0 0.35rem; letter-spacing: -0.03em;">Explorar</h1>
       <p style="color: var(--text-muted); margin: 0;">
-        Ideias rápidas e citações para ler e copiar.
+        Ideias rápidas e citações para interagir e compartilhar.
       </p>
     </div>
     <input
@@ -27,6 +28,7 @@ const initial = pensamentos.slice(0, 60);
     {initial.map((post) => {
       const quoteText = post.data.excerpt || post.data.title;
       const primaryTag = post.data.tags[0] || 'Reflexões & Vida';
+      const url = getPostUrl(post);
       return (
         <article
           class="card"
@@ -35,18 +37,18 @@ const initial = pensamentos.slice(0, 60);
           data-qr-title={post.data.title}
           data-qr-body={quoteText}
           data-qr-theme={primaryTag}
-          data-qr-url={getPostUrl(post)}
+          data-qr-url={url}
         >
           <div>
             <div class="card-eyebrow">{primaryTag}</div>
             <p class="card-quote-body">“{quoteText}”</p>
           </div>
-          <div class="card-minimal-footer">
-            <button type="button" class="copy-mini-btn" data-copy-quote={quoteText}>
-              📋 Copiar
-            </button>
-            <a href={getPostUrl(post)} style="font-weight: 600;">Abrir →</a>
-          </div>
+          <ReactionShareBar
+            postId={url}
+            title={post.data.title}
+            text={quoteText}
+            url={url}
+          />
         </article>
       );
     })}
@@ -93,13 +95,22 @@ const initial = pensamentos.slice(0, 60);
                 <div class="card-eyebrow">${esc(primaryTag)}</div>
                 <p class="card-quote-body">“${esc(quoteText)}”</p>
               </div>
-              <div class="card-minimal-footer">
-                <button type="button" class="copy-mini-btn" data-copy-quote="${esc(quoteText)}">📋 Copiar</button>
-                <a href="${esc(p.url)}" style="font-weight: 600;">Abrir →</a>
+              <div class="card-actions-bar">
+                <div class="reactions-row">
+                  <button type="button" class="react-btn" data-react-post="${esc(p.url)}" data-react-emoji="love" title="Amei">❤️ <span class="react-count"></span></button>
+                  <button type="button" class="react-btn" data-react-post="${esc(p.url)}" data-react-emoji="think" title="Fez pensar">💡 <span class="react-count"></span></button>
+                  <button type="button" class="react-btn" data-react-post="${esc(p.url)}" data-react-emoji="fire" title="Inspirador">🔥 <span class="react-count"></span></button>
+                  <button type="button" class="react-btn" data-react-post="${esc(p.url)}" data-react-emoji="clap" title="Concordo">👏 <span class="react-count"></span></button>
+                </div>
+                <div class="card-right-actions">
+                  <button type="button" class="copy-mini-btn" data-share-trigger data-share-title="${esc(p.title)}" data-share-text="${esc(quoteText)}" data-share-url="${esc(p.url)}">↗ Compartilhar</button>
+                  <a href="${esc(p.url)}" style="font-weight: 600; font-size: 0.8rem;">Abrir →</a>
+                </div>
               </div>
             </article>
           `;
         }).join('');
+        window.fpSyncReactions?.();
       }
 
       loadBtn?.addEventListener('click', async () => {

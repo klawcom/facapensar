@@ -1,0 +1,53 @@
+---
+interface Props {
+  postId: string;
+  title: string;
+  text: string;
+  url: string;
+  openLabel?: string;
+  hideOpenLink?: boolean;
+}
+
+const { postId, title, text, url, openLabel = 'Abrir →', hideOpenLink = false } = Astro.props;
+const emojis = [
+  { key: 'love', icon: '❤️', label: 'Amei' },
+  { key: 'think', icon: '💡', label: 'Fez pensar' },
+  { key: 'fire', icon: '🔥', label: 'Inspirador' },
+  { key: 'clap', icon: '👏', label: 'Concordo' },
+];
+---
+
+<div class="card-actions-bar">
+  <div class="reactions-row" data-reaction-group={postId}>
+    {emojis.map((em) => (
+      <button
+        type="button"
+        class="react-btn"
+        data-react-post={postId}
+        data-react-emoji={em.key}
+        title={em.label}
+        aria-label={em.label}
+      >
+        <span>{em.icon}</span>
+        <span class="react-count" data-count-for={`${postId}:${em.key}`}></span>
+      </button>
+    ))}
+  </div>
+
+  <div class="card-right-actions">
+    <button
+      type="button"
+      class="copy-mini-btn"
+      data-share-trigger
+      data-share-title={title}
+      data-share-text={text}
+      data-share-url={url}
+      title="Compartilhar"
+    >
+      ↗ Compartilhar
+    </button>
+    {!hideOpenLink && (
+      <a href={url} style="font-weight: 600; font-size: 0.8rem; padding: 0.2rem 0.35rem;">{openLabel}</a>
+    )}
+  </div>
+</div>

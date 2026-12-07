@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { BASE_URL } from '../lib/posts';
 ---
 
-<BaseLayout title="Busca — Faça Pensar" activeNav="busca">
+<BaseLayout title="Busca — Faça Pensar" activeNav="busca" showGlobalSearch={false}>
   <header style="margin-bottom: 1.75rem;">
     <h1 style="font-size: 2.1rem; font-weight: 700; margin: 0 0 0.35rem; letter-spacing: -0.03em;">Buscar</h1>
     <p style="color: var(--text-muted); margin: 0 0 1rem;">
@@ -70,13 +70,22 @@ import { BASE_URL } from '../lib/posts';
                 <div class="card-eyebrow">${esc(primaryTag)}</div>
                 <p class="card-quote-body">“${esc(textToCopy)}”</p>
               </div>
-              <div class="card-minimal-footer">
-                <button type="button" class="copy-mini-btn" data-copy-quote="${esc(textToCopy)}">📋 Copiar</button>
-                <a href="${esc(m.url)}" style="font-weight:600;">Abrir →</a>
+              <div class="card-actions-bar">
+                <div class="reactions-row">
+                  <button type="button" class="react-btn" data-react-post="${esc(m.url)}" data-react-emoji="love" title="Amei">❤️ <span class="react-count"></span></button>
+                  <button type="button" class="react-btn" data-react-post="${esc(m.url)}" data-react-emoji="think" title="Fez pensar">💡 <span class="react-count"></span></button>
+                  <button type="button" class="react-btn" data-react-post="${esc(m.url)}" data-react-emoji="fire" title="Inspirador">🔥 <span class="react-count"></span></button>
+                  <button type="button" class="react-btn" data-react-post="${esc(m.url)}" data-react-emoji="clap" title="Concordo">👏 <span class="react-count"></span></button>
+                </div>
+                <div class="card-right-actions">
+                  <button type="button" class="copy-mini-btn" data-share-trigger data-share-title="${esc(m.title)}" data-share-text="${esc(textToCopy)}" data-share-url="${esc(m.url)}">↗ Compartilhar</button>
+                  <a href="${esc(m.url)}" style="font-weight:600; font-size:0.8rem;">Abrir →</a>
+                </div>
               </div>
             </article>
           `;
         }).join('');
+        window.fpSyncReactions?.();
       }
 
       form?.addEventListener('submit', (e) => {

@@ -1,4 +1,5 @@
 ---
+import ReactionShareBar from './ReactionShareBar.astro';
 import { getPostUrl, type PostEntry } from '../lib/posts';
 
 interface Props {
@@ -38,10 +39,10 @@ const displayBody = post.data.excerpt || post.data.title;
     )}
   </div>
 
-  <div class="card-minimal-footer">
-    <button type="button" class="copy-mini-btn" data-copy-quote={displayBody} title="Copiar">
-      📋 Copiar
-    </button>
-    <a href={url} style="font-weight: 600;">Abrir →</a>
-  </div>
+  <ReactionShareBar
+    postId={url}
+    title={post.data.title}
+    text={displayBody}
+    url={url}
+  />
 </article>
